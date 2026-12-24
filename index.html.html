@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>બી.આર.સી ગળતેશ્વર આયોજિત — GTPL SESSION 5 — પ્લેયર ઓકશન</title>
+
+  <!-- Google Font: Noto Sans Gujarati -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JSZip CDN for reading ZIP directly in browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- heic2any CDN for converting .heif / .heic images -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            gujarati: ['"Noto Sans Gujarati"', 'sans-serif'],
+          },
+          colors: {
+            stadium: {
+              950: '#040914',
+              900: '#0a1426',
+              800: '#11203a',
+              700: '#1c3154',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #162a4c 0%, #070e1c 58%, #030710 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060c18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a5f;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    /* Spotlight Glow */
+    .spotlight-frame {
+      box-shadow: 0 0 55px rgba(245, 158, 11, 0.28), inset 0 0 24px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Celebratory SOLD Stamp Animation */
+    .sold-stamp {
+      animation: stampPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(2.4) rotate(-20deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(-12deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+    }
+
+    /* Randomizer Suspense Highlight */
+    .random-highlight {
+      outline: 4px solid #f59e0b !important;
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.85) !important;
+      transform: scale(1.06) !important;
+      z-index: 20 !important;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    /* Clean A4 Portrait Print Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.print-mode #appWrapper,
+      body.print-mode #confettiCanvas,
+      body.print-mode #toast {
+        display: none !important;
+      }
+      body.print-mode #dedicatedPrintView,
+      #dedicatedPrintView {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 4px !important;
+      }
+      .print-page {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        page-break-inside: avoid;
+        break-inside: avoid-page;
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-page table {
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+      .print-page thead {
+        display: table-header-group !important;
+      }
+      .print-page tfoot {
+        display: table-footer-group !important;
+      }
+      .print-page tr,
+      .print-page td,
+      .print-page th {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      #dedicatedPrintView * {
+        box-sizing: border-box;
+        visibility: visible !important;
+      }
+      #dedicatedPrintView img {
+        max-width: 100%;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      #dedicatedPrintView table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 1. MAIN INTERACTIVE APPLICATION WRAPPER (#appWrapper)                 -->
+  <!-- ===================================================================== -->
+  <div id="appWrapper">
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="zipInput" accept=".zip" class="hidden" />
+    <input type="file" id="folderInput" webkitdirectory directory multiple class="hidden" />
+    <input type="file" id="singlePhotoInput" accept="image/*,.heif,.heic" class="hidden" />
+    <input type="file" id="backupImportInput" accept=".json" class="hidden" />
+
+    <!-- =================================================================== -->
+    <!-- TOP HEADER BAR                                                      -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-30 bg-stadium-950/92 backdrop-blur-md border-b border-amber-500/25 shadow-2xl">
+      <div class="max-w-[1640px] mx-auto px-4 py-3">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <!-- Event Title & Auto-Save Status -->
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25 text-slate-950 font-black text-2xl border border-yellow-200/50">
+              🏆
+            </div>
+            <div>
+              <h1 id="pageMainTitle" class="text-lg sm:text-xl lg:text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-400 leading-snug">
+                બી.આર.સી ગળતેશ્વર આયોજિત — GTPL SESSION 5 — પ્લેયર ઓકશન
+              </h1>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
+                <span id="autoSaveBadge" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400">
+                  ✅ ડેટા અને ફોટા ઓટો-સેવ થાય છે
+                </span>
+                <span class="text-slate-600 hidden sm:inline">•</span>
+                <p id="photoLoadStatus" class="text-xs text-slate-400 font-medium">
+                  ફોટા લોડ કરવા માટે "ZIP ફાઇલ લોડ કરો" અથવા "ફોલ્ડર પસંદ કરો" પર ક્લિક કરો
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="document.getElementById('zipInput').click()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5 cursor-pointer">
+              <span>📦</span> ZIP ફાઇલ લોડ કરો
+            </button>
+            <button onclick="document.getElementById('folderInput').click()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-sm transition flex items-center gap-1.5 cursor-pointer">
+              <span>📁</span> ફોલ્ડર પસંદ કરો
+            </button>
+            <button id="randomBtn" onclick="startRandomSelection()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center gap-1.5 cursor-pointer">
+              <span>🎲</span> રેન્ડમ ખેલાડી
+            </button>
+            <button onclick="printAllTeams()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition flex items-center gap-1.5 cursor-pointer">
+              <span>🖨️</span> બધી ટીમ પ્રિન્ટ
+            </button>
+            <button onclick="openSettingsModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-sm transition flex items-center gap-1.5 cursor-pointer">
+              <span>⚙️</span> સેટિંગ્સ
+            </button>
+            <button onclick="openTeamNamesModal()" class="px-3.5 py-2 rounded-xl bg-fuchsia-700 hover:bg-fuchsia-600 border border-fuchsia-400/50 text-white font-extrabold text-sm transition flex items-center gap-1.5 cursor-pointer">
+              <span>✏️</span> ટીમ / ઓનર નામ એડિટ
+            </button>
+            <button onclick="openPageTextModal()" class="px-3.5 py-2 rounded-xl bg-cyan-700 hover:bg-cyan-600 border border-cyan-400/50 text-white font-extrabold text-sm transition flex items-center gap-1.5 cursor-pointer">
+              <span>📝</span> હેડિંગ / લખાણ એડિટ
+            </button>
+            <button onclick="toggleFullscreen()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 font-bold text-sm transition flex items-center gap-1.5 cursor-pointer" title="ફુલ સ્ક્રીન (Shortcut: F)">
+              <span>⛶</span> ફુલ સ્ક્રીન
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT                                                        -->
+    <!-- =================================================================== -->
+    <main class="max-w-[1640px] mx-auto px-4 py-5 space-y-6">
+
+      <!-- 8-OWNER / 8-TEAM LIVE DASHBOARD BAR -->
+      <section aria-label="ટીમ ડેશબોર્ડ">
+        <div id="teamDashboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 4 Team Cards Injected by JS -->
+        </div>
+      </section>
+
+      <!-- SEARCH, STATS & STATUS FILTER BAR -->
+      <section class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-stadium-900/85 p-4 rounded-2xl border border-slate-800 shadow-lg">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-lg">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="ખેલાડીનું નામ અથવા ક્રમ (1-100) શોધો..."
+            class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-white placeholder-slate-400 text-base font-medium"
+            oninput="renderGrid()"
+          />
+        </div>
+
+        <!-- Filter Tabs with Live Counts -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer bg-amber-500 text-slate-950 shadow">
+            બધા (<span id="countAll">100</span>)
+          </button>
+          <button data-filter="available" onclick="setFilter('available')" class="filter-btn px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-800 text-sky-300 hover:bg-slate-700">
+            બાકી (<span id="countAvailable">100</span>)
+          </button>
+          <button data-filter="sold" onclick="setFilter('sold')" class="filter-btn px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-800 text-emerald-300 hover:bg-slate-700">
+            વેચાયેલા (<span id="countSold">0</span>)
+          </button>
+          <button data-filter="unsold" onclick="setFilter('unsold')" class="filter-btn px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-800 text-rose-300 hover:bg-slate-700">
+            અનસોલ્ડ (<span id="countUnsold">0</span>)
+          </button>
+        </div>
+      </section>
+
+      <!-- PLAYERS GRID -->
+      <section>
+        <div id="playersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-4">
+          <!-- Player Cards Injected by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20">
+          <div class="text-5xl mb-3">🏏</div>
+          <p class="text-xl font-bold text-slate-300">આ ફિલ્ટરમાં કોઈ ખેલાડી મળ્યા નથી</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BIG SCREEN SPOTLIGHT MODAL (પ્રોજેક્ટર / ટીવી મોડ)                   -->
+    <!-- =================================================================== -->
+    <div id="spotlightModal" class="fixed inset-0 z-50 hidden bg-stadium-950/98 backdrop-blur-xl flex flex-col">
+      <!-- Spotlight Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-amber-500/20 bg-slate-950/80">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black text-xs sm:text-sm tracking-wide">
+            GTPL SESSION 5 • LIVE AUCTION
+          </span>
+          <span id="spotCounterText" class="text-slate-400 text-sm font-bold">ખેલાડી 1 / 100</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleFullscreen()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-sm font-bold cursor-pointer">
+            ⛶ ફુલ સ્ક્રીન
+          </button>
+          <button onclick="closeSpotlight()" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold cursor-pointer">
+            ✕ બંધ કરો
+          </button>
+        </div>
+      </div>
+
+      <!-- Spotlight Body -->
+      <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-center">
+        <div class="w-full max-w-[1460px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+
+          <!-- LEFT: Extra-Large Player Photo Frame -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-[440px] aspect-[3/4] rounded-3xl overflow-hidden border-4 border-amber-400/90 bg-slate-900 spotlight-frame">
+              <!-- Serial Number Badge -->
+              <div id="spotNumberBadge" class="absolute top-4 left-4 z-20 px-4 py-1.5 rounded-2xl bg-slate-950/90 border-2 border-amber-400 text-amber-300 font-black text-2xl sm:text-3xl shadow-xl">
+                #01
+              </div>
+
+              <!-- Change Photo Button -->
+              <button onclick="openPhotoPicker(currentSpotlightId)" class="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-xl bg-slate-950/85 hover:bg-amber-500 hover:text-slate-950 border border-slate-500 text-slate-100 text-xs sm:text-sm font-bold transition shadow-lg cursor-pointer">
+                📷 ફોટો બદલો
+              </button>
+
+              <!-- Photo -->
+              <img id="spotPhoto" src="" alt="ખેલાડીનો ફોટો" class="w-full h-full object-cover" />
+
+              <!-- SOLD / UNSOLD Stamp Overlay -->
+              <div id="spotStampOverlay" class="hidden absolute inset-0 z-10 bg-slate-950/50 flex items-center justify-center pointer-events-none p-4">
+                <div id="spotStampBadge" class="sold-stamp px-6 py-4 rounded-2xl border-4 font-black text-center shadow-2xl uppercase">
+                  <div id="spotStampTitle" class="text-4xl sm:text-5xl tracking-wider">SOLD!</div>
+                  <div id="spotStampSub" class="text-base sm:text-lg mt-1 font-extrabold"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Name, Bid Controls, 4 Teams & Action Buttons -->
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <!-- Status & Huge Player Name + Edit Button -->
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span id="spotStatusBadge" class="px-4 py-1 rounded-full text-sm sm:text-base font-extrabold border">
+                  બાકી
+                </span>
+                <span id="spotSoldBanner" class="hidden px-4 py-1 rounded-full text-sm sm:text-base font-extrabold border">
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 id="spotName" class="text-3xl sm:text-5xl xl:text-6xl font-black text-white leading-tight drop-shadow-lg">
+                  ખેલાડીનું નામ
+                </h2>
+                <button onclick="openEditNameModal(currentSpotlightId)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-amber-400/50 text-amber-300 font-bold text-sm transition cursor-pointer shrink-0">
+                  ✏️ નામ સુધારો
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Bid Panel -->
+            <div class="bg-stadium-900/95 border border-slate-700/90 rounded-3xl p-5 shadow-xl">
+              <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+                <div>
+                  <p class="text-slate-400 text-xs sm:text-sm font-bold uppercase tracking-wider">
+                    હાલની બોલી (Current Bid) • બેઝ પ્રાઈસ: ₹<span id="spotBasePriceHint">500</span>
+                  </p>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span class="text-amber-400 text-3xl sm:text-4xl font-black">₹</span>
+                    <span id="spotBidAmount" class="text-5xl sm:text-6xl xl:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 tabular-nums">
+                      500
+                    </span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="addBid(-100)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 border border-slate-600 text-slate-200 font-black text-sm sm:text-base transition cursor-pointer">
+                    -100
+                  </button>
+                  <button onclick="resetBidToBase()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold text-sm transition cursor-pointer">
+                    ↺ બેઝ પ્રાઈસ
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <button onclick="addBid(100)" class="py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 text-amber-300 font-black text-lg sm:text-xl transition cursor-pointer shadow">
+                  +100
+                </button>
+                <button onclick="addBid(200)" class="py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 text-amber-300 font-black text-lg sm:text-xl transition cursor-pointer shadow">
+                  +200
+                </button>
+                <button onclick="addBid(500)" class="py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 text-amber-300 font-black text-lg sm:text-xl transition cursor-pointer shadow">
+                  +500
+                </button>
+                <button onclick="addBid(1000)" class="py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 text-amber-300 font-black text-lg sm:text-xl transition cursor-pointer shadow">
+                  +1000
+                </button>
+                <button onclick="addBid(5000)" class="py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 text-amber-300 font-black text-lg sm:text-xl transition cursor-pointer shadow">
+                  +5000
+                </button>
+                <button onclick="addBid(10000)" class="py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 text-amber-300 font-black text-lg sm:text-xl transition cursor-pointer shadow">
+                  +10000
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Color-Coded Team Selection Buttons -->
+            <div class="bg-stadium-900/95 border border-slate-700/90 rounded-3xl p-5 shadow-xl">
+              <p class="text-slate-300 text-sm sm:text-base font-bold mb-3">ખરીદનાર ટીમ પસંદ કરો:</p>
+              <div id="spotTeamButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- 4 Team Buttons Injected by JS -->
+              </div>
+            </div>
+
+            <!-- Prominent SOLD / UNSOLD / RESET Actions -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="markPlayerSold()" class="py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-black text-xl sm:text-2xl shadow-xl shadow-emerald-600/30 transition transform active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+                <span>🔨</span> SOLD (વેચાયો)
+              </button>
+              <button onclick="markPlayerUnsold()" class="py-4 px-5 rounded-2xl bg-gradient-to-r from-rose-700 to-rose-600 hover:from-rose-600 hover:to-rose-500 text-white font-black text-xl sm:text-2xl shadow-xl shadow-rose-600/30 transition transform active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+                <span>✖</span> UNSOLD (અનસોલ્ડ)
+              </button>
+              <button onclick="resetPlayerStatus()" class="py-4 px-5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-extrabold text-lg transition cursor-pointer flex items-center justify-center gap-2">
+                <span>↺</span> સ્ટેટસ રિસેટ
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spotlight Bottom Navigation Bar -->
+      <div class="px-4 sm:px-8 py-3.5 border-t border-slate-800 bg-slate-950/90 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="navigateSpotlight(-1)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm sm:text-base transition cursor-pointer">
+            ⬅ પાછળ (Prev)
+          </button>
+          <button onclick="startRandomSelection(true)" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base transition cursor-pointer">
+            🎲 રેન્ડમ (Random)
+          </button>
+          <button onclick="navigateSpotlight(1)" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm sm:text-base transition cursor-pointer">
+            આગળ (Next) ➡
+          </button>
+        </div>
+
+        <button onclick="closeSpotlight()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base transition cursor-pointer">
+          📋 યાદીમાં પાછા જાઓ
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TEAM SQUAD / ROSTER MODAL (ટીમના ખેલાડીઓની યાદી + પ્રિન્ટ)           -->
+    <!-- =================================================================== -->
+    <div id="squadModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-stadium-900 border border-slate-700 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div id="squadModalHeader" class="px-6 py-4 border-b border-slate-700 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider opacity-90">GTPL SESSION 5 • TEAM SQUAD</p>
+            <h3 id="squadModalTitle" class="text-2xl font-black text-white">TEAM NAME</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="printTeamSquad(currentSquadTeamId)" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+              🖨️ પ્રિન્ટ કરો
+            </button>
+            <button onclick="closeSquadModal()" class="px-3.5 py-2 rounded-xl bg-slate-950/70 hover:bg-slate-900 text-white font-bold text-sm cursor-pointer">
+              ✕ બંધ
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-3 gap-3 p-4 bg-slate-950/60 border-b border-slate-800 text-center">
+          <div class="p-2.5 rounded-xl bg-stadium-900 border border-slate-800">
+            <p class="text-xs text-slate-400 font-bold">ખરીદેલા ખેલાડી</p>
+            <p id="squadCount" class="text-xl font-black text-white mt-0.5">0</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-stadium-900 border border-slate-800">
+            <p class="text-xs text-slate-400 font-bold">કુલ ખર્ચ</p>
+            <p id="squadSpent" class="text-xl font-black text-amber-400 mt-0.5">₹0</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-stadium-900 border border-slate-800">
+            <p class="text-xs text-slate-400 font-bold">બાકી બજેટ</p>
+            <p id="squadRemaining" class="text-xl font-black text-emerald-400 mt-0.5">₹25,000</p>
+          </div>
+        </div>
+
+        <!-- Players Table -->
+        <div class="p-5 overflow-y-auto flex-1">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400 text-xs sm:text-sm">
+                <th class="py-2.5 px-3">ક્રમ</th>
+                <th class="py-2.5 px-3">ફોટો</th>
+                <th class="py-2.5 px-3">ખેલાડીનું નામ</th>
+                <th class="py-2.5 px-3 text-right">કિંમત (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="squadTableBody" class="divide-y divide-slate-800 text-sm sm:text-base">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+          <p id="squadEmptyMsg" class="hidden text-center py-10 text-slate-400 font-bold">
+            આ ટીમે હજુ સુધી કોઈ ખેલાડી ખરીદ્યા નથી.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SETTINGS & BACKUP MODAL                                             -->
+    <!-- =================================================================== -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-stadium-900 border border-slate-700 rounded-3xl w-full max-w-xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+          <h3 class="text-xl font-black text-amber-400">⚙️ ઓક્શન સેટિંગ્સ અને બેકઅપ</h3>
+          <button onclick="closeSettingsModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+            ✕ બંધ
+          </button>
+        </div>
+
+        <div class="p-6 space-y-5 overflow-y-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-300 mb-1.5">બેઝ પ્રાઈસ (Base Price - ₹)</label>
+              <input type="number" id="settingBasePrice" min="0" step="50" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white font-bold text-lg" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-300 mb-1.5">દરેક ટીમનું બજેટ (Purse - ₹)</label>
+              <input type="number" id="settingTeamBudget" min="0" step="500" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white font-bold text-lg" />
+            </div>
+          </div>
+
+          <button onclick="saveSettings()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base transition cursor-pointer shadow-lg">
+            💾 સેટિંગ્સ સેવ કરો
+          </button>
+
+          <hr class="border-slate-800" />
+
+          <!-- Backup Export & Import -->
+          <div class="space-y-2.5">
+            <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">બેકઅપ અને રિપોર્ટ (ફરી ઉપયોગ માટે)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="exportBackupJSON()" class="py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition cursor-pointer">
+                💾 સંપૂર્ણ બેકઅપ સેવ કરો (Export JSON)
+              </button>
+              <button onclick="document.getElementById('backupImportInput').click()" class="py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm transition cursor-pointer">
+                📂 બેકઅપ લોડ કરો (Import JSON)
+              </button>
+              <button onclick="printAllTeams()" class="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition cursor-pointer">
+                🖨️ બધી ટીમ પ્રિન્ટ કરો
+              </button>
+              <button onclick="exportCSV()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer">
+                📥 CSV રિપોર્ટ ડાઉનલોડ
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-slate-800" />
+
+          <!-- Reset Options -->
+          <div class="space-y-2.5">
+            <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">રિસેટ વિકલ્પો</p>
+            <div class="grid grid-cols-1 gap-2.5">
+              <button onclick="confirmResetAuctionOnly()" class="py-3 px-4 rounded-xl bg-amber-700/80 hover:bg-amber-600 border border-amber-500/40 text-white font-bold text-sm transition cursor-pointer text-left flex items-center justify-between">
+                <span>⚠️ ફક્ત ઓક્શન (બોલી/ટીમ) રિસેટ કરો</span>
+                <span class="text-xs text-amber-200 font-normal">ફોટા અને નામ સેવ રહેશે</span>
+              </button>
+              <button onclick="confirmFullFactoryReset()" class="py-3 px-4 rounded-xl bg-rose-800/90 hover:bg-rose-700 border border-rose-500/40 text-white font-bold text-sm transition cursor-pointer text-left flex items-center justify-between">
+                <span>🗑️ બધો ડેટા અને ફોટા રિસેટ કરો</span>
+                <span class="text-xs text-rose-200 font-normal">સંપૂર્ણ ફેક્ટરી રિસેટ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PHOTO EDITOR / PICKER MODAL (ફોટો એડિટ / બદલો / ફ્રેમિંગ)           -->
+    <!-- =================================================================== -->
+    <div id="photoPickerModal" class="fixed inset-0 z-[60] hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-stadium-900 border border-slate-700 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+          <div>
+            <h3 class="text-xl font-black text-amber-400">📷 ખેલાડીનો ફોટો એડિટ / બદલો</h3>
+            <p id="photoPickerPlayerName" class="text-sm text-slate-300 font-bold"></p>
+          </div>
+          <button onclick="closePhotoPicker()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+            ✕ બંધ
+          </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto space-y-5">
+          <!-- Current Photo Preview + Framing Controls + Upload/Remove -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 bg-slate-950/70 p-4 rounded-2xl border border-slate-800 items-center">
+            <div class="sm:col-span-4 flex justify-center">
+              <div class="w-36 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-amber-400 bg-slate-900 shadow-lg">
+                <img id="photoPickerPreview" src="" alt="Preview" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <div class="sm:col-span-8 space-y-4">
+              <!-- Framing Position Selector -->
+              <div>
+                <p class="text-xs font-extrabold text-slate-400 mb-2">ફોટો પોઝિશન (ચહેરો બરાબર દેખાય તે માટે):</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <button id="posBtnTop" onclick="setPhotoPosition('top')" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+                    ⬆️ ઉપર (Top)
+                  </button>
+                  <button id="posBtnCenter" onclick="setPhotoPosition('center')" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+                    ⏺️ વચ્ચે (Center)
+                  </button>
+                  <button id="posBtnBottom" onclick="setPhotoPosition('bottom')" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+                    ⬇️ નીચે (Bottom)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Upload & Remove Buttons -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="document.getElementById('singlePhotoInput').click()" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer shadow">
+                  📁 નવો ફોટો અપલોડ કરો
+                </button>
+                <button onclick="removeCurrentPlayerPhoto()" class="py-2.5 px-4 rounded-xl bg-rose-700/80 hover:bg-rose-600 text-white font-bold text-sm cursor-pointer">
+                  🗑️ ફોટો કાઢો
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZIP / Folder Photos Picker -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-400 mb-3">ZIP / ફોલ્ડરમાંથી વધારાના (⭐) અથવા અન્ય ફોટા પસંદ કરો:</h4>
+            <div id="extraPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              <!-- Extra photos injected here -->
+            </div>
+            <p id="noExtraPhotosMsg" class="hidden text-center py-6 text-slate-400 text-sm">
+              હજુ સુધી ZIP અથવા ફોલ્ડરમાંથી કોઈ ફોટા લોડ થયા નથી.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- EDIT PLAYER NAME MODAL (ખેલાડીનું નામ સુધારો)                        -->
+    <!-- =================================================================== -->
+    <div id="editNameModal" class="fixed inset-0 z-[65] hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-stadium-900 border border-slate-700 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+          <h3 class="text-xl font-black text-amber-400">✏️ ખેલાડીનું નામ સુધારો</h3>
+          <button onclick="closeEditNameModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+            ✕ બંધ
+          </button>
+        </div>
+        <div class="p-6 space-y-4">
+          <p id="editNamePlayerNum" class="text-xs font-extrabold text-amber-300 uppercase tracking-wider"></p>
+          <div>
+            <label for="editNameInput" class="block text-sm font-bold text-slate-300 mb-1.5">નવું નામ લખો:</label>
+            <input
+              type="text"
+              id="editNameInput"
+              placeholder="ખેલાડીનું નામ..."
+              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-600 focus:border-amber-400 focus:outline-none text-white font-bold text-lg"
+            />
+          </div>
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button onclick="closeEditNameModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+              રદ કરો
+            </button>
+            <button onclick="saveEditedPlayerName()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm cursor-pointer shadow-lg">
+              💾 સેવ કરો
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CUSTOM CONFIRM MODAL (No browser alert/confirm)                     -->
+    <!-- =================================================================== -->
+    <div id="confirmModal" class="fixed inset-0 z-[70] hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-stadium-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+        <h3 id="confirmTitle" class="text-xl font-black text-amber-400 mb-2">ખાતરી કરો</h3>
+        <p id="confirmMessage" class="text-slate-300 text-sm sm:text-base mb-6"></p>
+        <div class="flex items-center justify-end gap-3">
+          <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+            રદ કરો
+          </button>
+          <button id="confirmOkBtn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm cursor-pointer">
+            હા, આગળ વધો
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- End #appWrapper -->
+
+  <!-- TEAM AND OWNER NAME EDITOR -->
+  <div id="teamNamesModal" class="fixed inset-0 z-[9999] hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-3" style="position:fixed;inset:0;z-index:99999;display:none;pointer-events:auto;">
+    <div class="bg-stadium-900 border border-fuchsia-500/50 rounded-3xl w-full max-w-3xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-700 flex items-center justify-between bg-slate-950/70">
+        <div>
+          <h3 class="text-xl font-black text-fuchsia-300">✏️ ટીમ અને ઓનરનાં નામમાં ફેરફાર</h3>
+          <p class="text-xs text-slate-400 mt-1">નામ લખો અને સેવ કરો — આપમેળે આ બ્રાઉઝરમાં સેવ થશે.</p>
+        </div>
+        <button onclick="closeTeamNamesModal()" class="px-3 py-2 rounded-xl bg-slate-800 text-white font-bold">✕ બંધ</button>
+      </div>
+      <div id="teamNameEditorRows" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div class="p-4 border-t border-slate-700 flex flex-wrap justify-end gap-2 bg-slate-950/60">
+        <button onclick="resetTeamNames()" class="px-4 py-2 rounded-xl bg-slate-700 text-white font-bold">મૂળ નામ રાખો</button>
+        <button onclick="saveTeamNames()" class="px-5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black">💾 નામ સેવ કરો</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PAGE TEXT EDITOR -->
+  <div id="pageTextModal" style="position:fixed;inset:0;z-index:100000;display:none;pointer-events:auto;background:rgba(2,6,23,.96);padding:12px;overflow-y:auto;">
+    <div style="max-width:760px;margin:20px auto;background:#0f172a;border:2px solid #0891b2;border-radius:18px;color:#fff;overflow:hidden;">
+      <div style="padding:16px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><div style="font-size:20px;font-weight:900;color:#67e8f9;">📝 હેડિંગ અને લખાણમાં ફેરફાર</div>
+        <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">ફોટામાં દેખાતા લખાણ અહીંથી બદલો. ફેરફાર આ બ્રાઉઝરમાં સેવ થશે.</div></div>
+        <button type="button" onclick="closePageTextModal()" style="background:#334155;color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:bold;">✕ બંધ</button>
+      </div>
+      <div style="padding:16px;display:grid;gap:12px;">
+        <label style="font-weight:bold;color:#fbbf24;">મુખ્ય હેડિંગ
+          <textarea id="pageText_title" rows="2" style="display:block;width:100%;margin-top:6px;padding:12px;border:2px solid #64748b;border-radius:10px;background:#020617;color:white;font-size:16px;box-sizing:border-box;"></textarea>
+        </label>
+        <label style="font-weight:bold;color:#fbbf24;">ઓટો-સેવ સૂચના
+          <input id="pageText_autosave" type="text" style="display:block;width:100%;margin-top:6px;padding:12px;border:2px solid #64748b;border-radius:10px;background:#020617;color:white;font-size:16px;box-sizing:border-box;">
+        </label>
+        <label style="font-weight:bold;color:#fbbf24;">ફોટા લોડ કરવાની સૂચના
+          <textarea id="pageText_photoStatus" rows="2" style="display:block;width:100%;margin-top:6px;padding:12px;border:2px solid #64748b;border-radius:10px;background:#020617;color:white;font-size:16px;box-sizing:border-box;"></textarea>
+        </label>
+        <label style="font-weight:bold;color:#fbbf24;">ZIP બટનનું લખાણ
+          <input id="pageText_zip" type="text" style="display:block;width:100%;margin-top:6px;padding:12px;border:2px solid #64748b;border-radius:10px;background:#020617;color:white;font-size:16px;box-sizing:border-box;">
+        </label>
+        <label style="font-weight:bold;color:#fbbf24;">ફોલ્ડર બટનનું લખાણ
+          <input id="pageText_folder" type="text" style="display:block;width:100%;margin-top:6px;padding:12px;border:2px solid #64748b;border-radius:10px;background:#020617;color:white;font-size:16px;box-sizing:border-box;">
+        </label>
+      </div>
+      <div style="padding:14px 16px;border-top:1px solid #334155;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;">
+        <button type="button" onclick="resetPageTexts()" style="background:#475569;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;">મૂળ લખાણ</button>
+        <button type="button" onclick="savePageTexts()" style="background:#0891b2;color:#001018;border:0;border-radius:10px;padding:12px 18px;font-weight:900;">💾 લખાણ સેવ કરો</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. DEDICATED PRINT CONTAINER (#dedicatedPrintView)                    -->
+  <!-- ===================================================================== -->
+  <div id="dedicatedPrintView" class="hidden"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[80] hidden px-5 py-3 rounded-2xl bg-slate-900 border border-amber-400/70 text-white font-bold text-sm shadow-2xl">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT 4 TEAMS WITH THEME COLORS
+    // =========================================================================
+    const TEAMS = [
+      { id:'master', name:'MASTER ELEVAN', owner:'ઓનર 1', primary:'#6b21a8', secondary:'#f59e0b', gradient:'linear-gradient(135deg, #6b21a8 0%, #3b0764 100%)', badgeBg:'rgba(107,33,168,.28)', borderColor:'#a855f7' },
+      { id:'shreeram', name:'SHREE RAM ELEVEN', owner:'ઓનર 2', primary:'#ea580c', secondary:'#f59e0b', gradient:'linear-gradient(135deg, #ea580c 0%, #7c2d12 100%)', badgeBg:'rgba(234,88,12,.28)', borderColor:'#fb923c' },
+      { id:'royal', name:'ROYAL ELEVAN', owner:'ઓનર 3', primary:'#15803d', secondary:'#f59e0b', gradient:'linear-gradient(135deg, #15803d 0%, #052e16 100%)', badgeBg:'rgba(21,128,61,.28)', borderColor:'#4ade80' },
+      { id:'star', name:'STAR ELEVAN', owner:'ઓનર 4', primary:'#1d4ed8', secondary:'#dc2626', gradient:'linear-gradient(135deg, #1d4ed8 0%, #991b1b 100%)', badgeBg:'rgba(29,78,216,.28)', borderColor:'#60a5fa' },
+      { id:'team5', name:'TEAM 5', owner:'ઓનર 5', primary:'#0f766e', secondary:'#fbbf24', gradient:'linear-gradient(135deg,#0f766e,#134e4a)', badgeBg:'rgba(15,118,110,.28)', borderColor:'#2dd4bf' },
+      { id:'team6', name:'TEAM 6', owner:'ઓનર 6', primary:'#be123c', secondary:'#fbbf24', gradient:'linear-gradient(135deg,#be123c,#881337)', badgeBg:'rgba(190,18,60,.28)', borderColor:'#fb7185' },
+      { id:'team7', name:'TEAM 7', owner:'ઓનર 7', primary:'#a16207', secondary:'#fde047', gradient:'linear-gradient(135deg,#a16207,#713f12)', badgeBg:'rgba(161,98,7,.28)', borderColor:'#facc15' },
+      { id:'team8', name:'TEAM 8', owner:'ઓનર 8', primary:'#4338ca', secondary:'#c4b5fd', gradient:'linear-gradient(135deg,#4338ca,#312e81)', badgeBg:'rgba(67,56,202,.28)', borderColor:'#a5b4fc' }
+    ];
+
+    const DEFAULT_TEAM_NAMES = TEAMS.map(t => ({ id:t.id, name:t.name, owner:t.owner }));
+    function loadTeamNames() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('GTPL_SESSION5_TEAM_NAMES') || 'null');
+        if (Array.isArray(saved)) saved.forEach(item => {
+          const team = TEAMS.find(t => t.id === item.id);
+          if (team) {
+            if (typeof item.name === 'string' && item.name.trim()) team.name = item.name.trim();
+            if (typeof item.owner === 'string' && item.owner.trim()) team.owner = item.owner.trim();
+          }
+        });
+      } catch (e) { console.warn('Team name load error', e); }
+    }
+    loadTeamNames();
+
+    function openTeamNamesModal() {
+      const host = document.getElementById('teamNameEditorRows');
+      host.innerHTML = TEAMS.map((team, index) => `
+        <div class="rounded-2xl border border-slate-700 bg-slate-950/60 p-3 space-y-2">
+          <div class="text-amber-300 font-black">ટીમ ${index + 1}</div>
+          <label class="block text-xs text-slate-300 font-bold">ટીમનું નામ</label>
+          <input type="text" id="editTeamName_${team.id}" value="${escapeHtml(team.name)}" maxlength="50" autocomplete="off" spellcheck="false"
+            style="display:block;width:100%;min-height:46px;padding:10px 12px;color:#fff;background:#0f172a;border:2px solid #64748b;border-radius:12px;pointer-events:auto;user-select:text;-webkit-user-select:text;font-size:16px;"
+            class="w-full rounded-xl bg-slate-900 border border-slate-600 px-3 py-2 text-white outline-none focus:border-fuchsia-400">
+          <label class="block text-xs text-slate-300 font-bold">ઓનરનું નામ</label>
+          <input type="text" id="editTeamOwner_${team.id}" value="${escapeHtml(team.owner)}" maxlength="50" autocomplete="off" spellcheck="false"
+            style="display:block;width:100%;min-height:46px;padding:10px 12px;color:#fff;background:#0f172a;border:2px solid #64748b;border-radius:12px;pointer-events:auto;user-select:text;-webkit-user-select:text;font-size:16px;"
+            class="w-full rounded-xl bg-slate-900 border border-slate-600 px-3 py-2 text-white outline-none focus:border-fuchsia-400">
+        </div>`).join('');
+      const modal = document.getElementById('teamNamesModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        const first = document.getElementById('editTeamName_' + TEAMS[0].id);
+        if (first) first.focus();
+      }, 50);
+    }
+    function closeTeamNamesModal() {
+      const modal = document.getElementById('teamNamesModal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+    function saveTeamNames() {
+      TEAMS.forEach(team => {
+        const name = document.getElementById('editTeamName_' + team.id).value.trim();
+        const owner = document.getElementById('editTeamOwner_' + team.id).value.trim();
+        if (name) team.name = name;
+        if (owner) team.owner = owner;
+      });
+      localStorage.setItem('GTPL_SESSION5_TEAM_NAMES', JSON.stringify(TEAMS.map(t => ({id:t.id,name:t.name,owner:t.owner}))));
+      renderTeamDashboard();
+      if (currentSquadTeamId) {
+        const currentTeam = getTeamById(currentSquadTeamId);
+        if (currentTeam) document.getElementById('squadModalTitle').textContent = currentTeam.name;
+      }
+      closeTeamNamesModal();
+      showToast('✅ ટીમ અને ઓનરનાં નામ સેવ થઈ ગયાં!');
+    }
+    function resetTeamNames() {
+      DEFAULT_TEAM_NAMES.forEach(item => {
+        const team = TEAMS.find(t => t.id === item.id);
+        if (team) { team.name = item.name; team.owner = item.owner; }
+      });
+      localStorage.removeItem('GTPL_SESSION5_TEAM_NAMES');
+      openTeamNamesModal();
+      showToast('મૂળ ટીમનાં નામ ફરી મૂક્યાં છે.');
+    }
+
+    // =========================================================================
+    // 2. 49 EXISTING PLAYERS + 51 EDITABLE EXTRA PLAYERS
+    // =========================================================================
+    const INITIAL_PLAYERS = [
+      { id: 1,  name: "હર્ષદભાઈ નટવરભાઈ ચૌહાણ", files: ["હર્ષદ.jpg"] },
+      { id: 2,  name: "ધવલ પટેલ", files: ["ધવલ પટેલ.jpg"] },
+      { id: 3,  name: "મુખત્યાર શેખ", files: ["મુખ્ત્યાર .jpg", "મુખ્ત્યાર.jpg"] },
+      { id: 4,  name: "જહીરશા યાકુબશા દીવાન", files: ["જાહિર દિવાન.jpg"] },
+      { id: 5,  name: "હરદીપ શિવસિંહ ઠાકોર", files: ["હરદિપ.jpg"] },
+      { id: 6,  name: "અનિલ મહેરા", files: ["અનિલ મહેરા.jpg"] },
+      { id: 7,  name: "સુરજકુમાર સી. કલવાણી", files: ["સુરજ.jpg"] },
+      { id: 8,  name: "મુસ્તાક શેખ", files: ["મુશ્તાક_.jpg"] },
+      { id: 9,  name: "વિશાલકુમાર પટેલ (રોયલ)", files: ["વિશાલ પટેલ.jpg"] },
+      { id: 10, name: "દુષ્યંતકુમાર હર્ષદભાઈ પટેલ", files: ["દુષ્યંત_.jpg"] },
+      { id: 11, name: "ચુવાન સલીમ રસૂલભાઈ", files: ["ચુવાન સલિમ.jpg"] },
+      { id: 12, name: "અલ્પેશકુમાર ખાંટ", files: ["અલ્પેશ ખાંટ.jpg"] },
+      { id: 13, name: "હિમાંશુકુમાર ભખાભાઈ પરમાર", files: [] },
+      { id: 14, name: "પ્રવિણભાઈ તળશીભાઈ વાળંદ", files: ["પ્રવીણ_.jpg"] },
+      { id: 15, name: "આશિફ શેખ", files: ["આશિફ.jpg"] },
+      { id: 16, name: "મલેક મહંમદમોહસીન ઈસ્માઈલમિયાં", files: ["મોહસીન_.jpg"] },
+      { id: 17, name: "જયેશકુમાર ભીખાભાઈ વાળંદ", files: ["જયેશ.jpg"] },
+      { id: 18, name: "સાદિકમહંમદ મલિક", files: ["સાદીક ભાઇ.jpg"] },
+      { id: 19, name: "બ્રિજેશ પટેલ", files: ["બ્રિજેશભાઇ .jpg", "બ્રિજેશભાઇ.jpg"] },
+      { id: 20, name: "આરીફ શેખ", files: ["આરિફ શેખ.jpg"] },
+      { id: 21, name: "પટેલ સંદીપ જી.", files: ["સંદિપભાઇ પટેલ.jpg"] },
+      { id: 22, name: "પંચાલ અજયકુમાર રસિકલાલ", files: ["અજય પંચાલ.jpg"] },
+      { id: 23, name: "સુનીલકુમાર દરજી", files: ["સુનિલ્કુમાર દરજી.jpg"] },
+      { id: 24, name: "જીતેન્દ્રકુમાર પ્રભાતસિંહ પરમાર", files: ["જિતેંદ્ર પરમાર.jpg"] },
+      { id: 25, name: "પટેલ શનિકુમાર જયંતિભાઈ", files: ["શની પટેલ.jpg"] },
+      { id: 26, name: "હરીશકુમાર એન. અમીન", files: ["હરિશ અમીન.jpeg"] },
+      { id: 27, name: "ચૌહાણ સંજીવકુમાર ડાહ્યાભાઈ", files: ["સંજીવ.jpg"] },
+      { id: 28, name: "ચૌહાણ આશિષકુમાર પ્રવીણચંદ્ર", files: ["આશિષ .jpg", "આશિષ.jpg"] },
+      { id: 29, name: "રાજેન્દ્રકુમાર બી. પ્રજાપતિ", files: ["રાજેંદ્ર પ્રજાપતિ.jpg"] },
+      { id: 30, name: "હર્ષદકુમાર સીઆરસી (CRC)", files: ["હર્ષદ ભરમા_.heif"] },
+      { id: 31, name: "કિરણ પટેલ", files: ["કિરણ પટેલ.jpg"] },
+      { id: 32, name: "પંચાલ સંજયભાઈ ઈશ્વરલાલ", files: ["સંજયભાઇ પંચાલ.jpg"] },
+      { id: 33, name: "નિલેશ પટેલ", files: ["નિલેશ_.jpg"] },
+      { id: 34, name: "રવીન્દ્રભાઈ પરમાર", files: ["રવિંદ્ર.jpg"] },
+      { id: 35, name: "ખીમજીભાઈ ગોહિલ", files: ["ખીમજીભાઈ_.jpg"] },
+      { id: 36, name: "પટેલ દિનેશકુમાર હીરાભાઈ", files: [] },
+      { id: 37, name: "કિરીટકુમાર ઈશ્વરભાઈ મકવાણા", files: ["કિરીટ_.jpg"] },
+      { id: 38, name: "વિજયકુમાર ટી. પટેલ", files: ["વિજય_.png"] },
+      { id: 39, name: "અશોકભાઈ વાળંદ", files: ["અશોક_.jpg"] },
+      { id: 40, name: "ગિરિરાજસિંહ પરમાર", files: ["ગિરિરાજ.jpg"] },
+      { id: 41, name: "મલેક ઈશ્તિયાકઅહેમદ ગુલામમહંમદ", files: ["મલેક ઇસ્તિયાખ.jpg", "ઇશ્તિયાખ_.jpg"] },
+      { id: 42, name: "શૈલેષભાઈ ચાવડા", files: [] },
+      { id: 43, name: "અરવિંદકુમાર રામાભાઈ પરમાર", files: ["અરવિંદભાઇ.jpg", "અરવિંદ_.heif"] },
+      { id: 44, name: "પટેલ દીપકકુમાર મનુભાઈ", files: ["દિપક પટેલ.jpg"] },
+      { id: 45, name: "વિજયસિંહ રાઠોડ.", files: [] },
+      { id: 46, name: "જગદીશસિંહ ઝાલા", files: ["જદિશભાઇ જાલા.jpg"] },
+      { id: 47, name: "રણજીતસિંહ પઢિયાર", files: ["રણજિત પઢીયાર.jpg"] },
+      { id: 48, name: "જોષી જય મનોજકુમાર.", files: ["જય જોષી.jpg"] },
+      { id: 49, name: "વિનય કુમાર જીતુભાઈ વાળંદ.", files: ["વિનય શર્મા.jpg"] },
+      { id: 50, name: "નવા ખેલાડી 50 (નામ સુધારો)", files: [] },
+      { id: 51, name: "નવા ખેલાડી 51 (નામ સુધારો)", files: [] },
+      { id: 52, name: "નવા ખેલાડી 52 (નામ સુધારો)", files: [] },
+      { id: 53, name: "નવા ખેલાડી 53 (નામ સુધારો)", files: [] },
+      { id: 54, name: "નવા ખેલાડી 54 (નામ સુધારો)", files: [] },
+      { id: 55, name: "નવા ખેલાડી 55 (નામ સુધારો)", files: [] },
+      { id: 56, name: "નવા ખેલાડી 56 (નામ સુધારો)", files: [] },
+      { id: 57, name: "નવા ખેલાડી 57 (નામ સુધારો)", files: [] },
+      { id: 58, name: "નવા ખેલાડી 58 (નામ સુધારો)", files: [] },
+      { id: 59, name: "નવા ખેલાડી 59 (નામ સુધારો)", files: [] },
+      { id: 60, name: "નવા ખેલાડી 60 (નામ સુધારો)", files: [] },
+      { id: 61, name: "નવા ખેલાડી 61 (નામ સુધારો)", files: [] },
+      { id: 62, name: "નવા ખેલાડી 62 (નામ સુધારો)", files: [] },
+      { id: 63, name: "નવા ખેલાડી 63 (નામ સુધારો)", files: [] },
+      { id: 64, name: "નવા ખેલાડી 64 (નામ સુધારો)", files: [] },
+      { id: 65, name: "નવા ખેલાડી 65 (નામ સુધારો)", files: [] },
+      { id: 66, name: "નવા ખેલાડી 66 (નામ સુધારો)", files: [] },
+      { id: 67, name: "નવા ખેલાડી 67 (નામ સુધારો)", files: [] },
+      { id: 68, name: "નવા ખેલાડી 68 (નામ સુધારો)", files: [] },
+      { id: 69, name: "નવા ખેલાડી 69 (નામ સુધારો)", files: [] },
+      { id: 70, name: "નવા ખેલાડી 70 (નામ સુધારો)", files: [] },
+      { id: 71, name: "નવા ખેલાડી 71 (નામ સુધારો)", files: [] },
+      { id: 72, name: "નવા ખેલાડી 72 (નામ સુધારો)", files: [] },
+      { id: 73, name: "નવા ખેલાડી 73 (નામ સુધારો)", files: [] },
+      { id: 74, name: "નવા ખેલાડી 74 (નામ સુધારો)", files: [] },
+      { id: 75, name: "નવા ખેલાડી 75 (નામ સુધારો)", files: [] },
+      { id: 76, name: "નવા ખેલાડી 76 (નામ સુધારો)", files: [] },
+      { id: 77, name: "નવા ખેલાડી 77 (નામ સુધારો)", files: [] },
+      { id: 78, name: "નવા ખેલાડી 78 (નામ સુધારો)", files: [] },
+      { id: 79, name: "નવા ખેલાડી 79 (નામ સુધારો)", files: [] },
+      { id: 80, name: "નવા ખેલાડી 80 (નામ સુધારો)", files: [] },
+      { id: 81, name: "નવા ખેલાડી 81 (નામ સુધારો)", files: [] },
+      { id: 82, name: "નવા ખેલાડી 82 (નામ સુધારો)", files: [] },
+      { id: 83, name: "નવા ખેલાડી 83 (નામ સુધારો)", files: [] },
+      { id: 84, name: "નવા ખેલાડી 84 (નામ સુધારો)", files: [] },
+      { id: 85, name: "નવા ખેલાડી 85 (નામ સુધારો)", files: [] },
+      { id: 86, name: "નવા ખેલાડી 86 (નામ સુધારો)", files: [] },
+      { id: 87, name: "નવા ખેલાડી 87 (નામ સુધારો)", files: [] },
+      { id: 88, name: "નવા ખેલાડી 88 (નામ સુધારો)", files: [] },
+      { id: 89, name: "નવા ખેલાડી 89 (નામ સુધારો)", files: [] },
+      { id: 90, name: "નવા ખેલાડી 90 (નામ સુધારો)", files: [] },
+      { id: 91, name: "નવા ખેલાડી 91 (નામ સુધારો)", files: [] },
+      { id: 92, name: "નવા ખેલાડી 92 (નામ સુધારો)", files: [] },
+      { id: 93, name: "નવા ખેલાડી 93 (નામ સુધારો)", files: [] },
+      { id: 94, name: "નવા ખેલાડી 94 (નામ સુધારો)", files: [] },
+      { id: 95, name: "નવા ખેલાડી 95 (નામ સુધારો)", files: [] },
+      { id: 96, name: "નવા ખેલાડી 96 (નામ સુધારો)", files: [] },
+      { id: 97, name: "નવા ખેલાડી 97 (નામ સુધારો)", files: [] },
+      { id: 98, name: "નવા ખેલાડી 98 (નામ સુધારો)", files: [] },
+      { id: 99, name: "નવા ખેલાડી 99 (નામ સુધારો)", files: [] },
+      { id: 100, name: "નવા ખેલાડી 100 (નામ સુધારો)", files: [] }
+    ];
+
+    const STORAGE_KEY = 'gtpl_session5_auction_v4';
+    const IDB_NAME = 'gtpl_session5_db';
+    const IDB_STORE = 'photos';
+    const IDB_VERSION = 1;
+
+    let state = {
+      basePrice: 500,
+      teamBudget: 25000,
+      players: []
+    };
+
+    let currentFilter = 'all';
+    let currentSpotlightId = null;
+    let currentSquadTeamId = null;
+    let editingPlayerId = null;
+    let photoPickerPlayerId = null;
+    let selectedTeamId = TEAMS[0].id;
+    let currentBidDraft = 500;
+    let isRandomizing = false;
+
+    // In-memory Data URLs for saved/loaded photos (synced with IndexedDB)
+    let playerPhotos = {};
+    let allLoadedPhotos = [];
+
+    // =========================================================================
+    // 3. INDEXEDDB PERSISTENT PHOTO STORAGE + IMAGE COMPRESSION
+    // =========================================================================
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = (e) => reject(e.target.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function idbSavePhoto(playerId, dataUrl) {
+      try {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(dataUrl, String(playerId));
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('IndexedDB save failed:', err);
+      }
+    }
+
+    async function idbDeletePhoto(playerId) {
+      try {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(String(playerId));
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('IndexedDB delete failed:', err);
+      }
+    }
+
+    async function idbClearAllPhotos() {
+      try {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('IndexedDB clear failed:', err);
+      }
+    }
+
+    async function idbLoadAllPhotos() {
+      try {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const result = {};
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              result[cursor.key] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve(result);
+            }
+          };
+          cursorReq.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('IndexedDB load failed:', err);
+        return {};
+      }
+    }
+
+    // Optimize any image Blob (including HEIF/HEIC) to JPEG Data URL (max 500px, quality 0.82)
+    async function blobToOptimizedDataUrl(blob, filename) {
+      let usableBlob = blob;
+      const lower = (filename || '').toLowerCase();
+      if (lower.endsWith('.heif') || lower.endsWith('.heic')) {
+        if (typeof heic2any === 'function') {
+          try {
+            const converted = await heic2any({
+              blob: blob,
+              toType: 'image/jpeg',
+              quality: 0.85
+            });
+            usableBlob = Array.isArray(converted) ? converted[0] : converted;
+          } catch (err) {
+            console.warn('HEIF conversion failed:', filename, err);
+            return null;
+          }
+        } else {
+          return null;
+        }
+      }
+
+      return new Promise((resolve) => {
+        const tempUrl = URL.createObjectURL(usableBlob);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const MAX_DIM = 500;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > MAX_DIM || h > MAX_DIM) {
+              if (w >= h) {
+                h = Math.round((h * MAX_DIM) / w);
+                w = MAX_DIM;
+              } else {
+                w = Math.round((w * MAX_DIM) / h);
+                h = MAX_DIM;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            URL.revokeObjectURL(tempUrl);
+            resolve(dataUrl);
+          } catch (err) {
+            console.warn('Canvas compress error:', err);
+            URL.revokeObjectURL(tempUrl);
+            resolve(null);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(tempUrl);
+          resolve(null);
+        };
+        img.src = tempUrl;
+      });
+    }
+
+    // =========================================================================
+    // 4. STATE PERSISTENCE & HELPERS
+    // =========================================================================
+    function createFallbackAvatar(num, name) {
+      const initials = (name || 'ખે').trim().charAt(0);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#g)"/>
+          <circle cx="200" cy="185" r="78" fill="#334155"/>
+          <path d="M90 420 C90 325, 310 325, 310 420" fill="#334155"/>
+          <text x="200" y="212" font-family="Noto Sans Gujarati, sans-serif" font-size="70" font-weight="800" fill="#fbbf24" text-anchor="middle">${initials}</text>
+          <text x="200" y="470" font-family="sans-serif" font-size="24" font-weight="700" fill="#94a3b8" text-anchor="middle">#${String(num).padStart(2, '0')}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function buildDefaultPlayers() {
+      return INITIAL_PLAYERS.map(p => ({
+        ...p,
+        status: 'available', // 'available' | 'sold' | 'unsold'
+        teamId: null,
+        bid: 0,
+        photoPos: 'top' // 'top' | 'center' | 'bottom'
+      }));
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.players)) {
+            const savedPlayers = parsed.players.slice();
+            const savedIds = new Set(savedPlayers.map(p => Number(p.id)));
+            const extraPlayers = buildDefaultPlayers().filter(p => !savedIds.has(Number(p.id)));
+            state = {
+              basePrice: Number(parsed.basePrice) || 500,
+              teamBudget: Number(parsed.teamBudget) || 25000,
+              players: [...savedPlayers, ...extraPlayers].map(p => ({
+                ...p,
+                photoPos: p.photoPos || 'top'
+              }))
+            };
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('State load error:', e);
+      }
+      state = {
+        basePrice: 500,
+        teamBudget: 25000,
+        players: buildDefaultPlayers()
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('State save error:', e);
+      }
+    }
+
+    function getTeamById(id) {
+      return TEAMS.find(t => t.id === id) || null;
+    }
+
+    function getTeamStats(teamId) {
+      const bought = state.players.filter(p => p.status === 'sold' && p.teamId === teamId);
+      const spent = bought.reduce((sum, p) => sum + (Number(p.bid) || 0), 0);
+      const remaining = state.teamBudget - spent;
+      return { bought, count: bought.length, spent, remaining };
+    }
+
+    function normalizeFilename(str) {
+      if (!str) return '';
+      const base = str.split('/').pop().split('\\').pop();
+      return base.normalize('NFC').trim().toLowerCase();
+    }
+
+    function getPlayerPhotoSrc(player) {
+      if (playerPhotos[player.id]) return playerPhotos[player.id];
+      if (player.files && player.files.length > 0) return './' + player.files[0];
+      return createFallbackAvatar(player.id, player.name);
+    }
+
+    function getPhotoObjectPosition(player) {
+      const pos = (player && player.photoPos) || 'top';
+      if (pos === 'center') return 'center';
+      if (pos === 'bottom') return 'bottom';
+      return 'top';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updatePhotoStatusBanner() {
+      const savedCount = Object.keys(playerPhotos).length;
+      const statusEl = document.getElementById('photoLoadStatus');
+      if (savedCount > 0) {
+        statusEl.textContent = `📸 ${savedCount} / ${state.players.length} ખેલાડીઓના ફોટા સેવ થયેલા છે`;
+      } else {
+        statusEl.textContent = 'ફોટા લોડ કરવા માટે "ZIP ફાઇલ લોડ કરો" અથવા "ફોલ્ડર પસંદ કરો" પર ક્લિક કરો';
+      }
+    }
+
+    // =========================================================================
+    // 5. ZIP / FOLDER PHOTO LOADER (AUTO-SAVES TO INDEXEDDB)
+    // =========================================================================
+    async function processUploadedFiles(fileEntries) {
+      const statusEl = document.getElementById('photoLoadStatus');
+      statusEl.textContent = 'ફોટા લોડ અને સેવ થઈ રહ્યા છે... કૃપા કરીને રાહ જુઓ...';
+      showToast('ફોટા પ્રોસેસ અને સેવ થઈ રહ્યા છે...');
+
+      const targetMap = new Map();
+      state.players.forEach(p => {
+        (p.files || []).forEach(fname => {
+          const norm = normalizeFilename(fname);
+          targetMap.set(norm, p);
+          targetMap.set(norm.replace(/\s+\./g, '.'), p);
+        });
+      });
+
+      allLoadedPhotos = [];
+      let matchedCount = 0;
+
+      for (const entry of fileEntries) {
+        const rawName = entry.name;
+        const baseName = rawName.split('/').pop().split('\\').pop();
+        if (!baseName || baseName.startsWith('.') || rawName.includes('__MACOSX')) continue;
+        if (!/\.(jpg|jpeg|png|webp|gif|heif|heic)$/i.test(baseName)) continue;
+
+        try {
+          const blob = await entry.getBlob();
+          const dataUrl = await blobToOptimizedDataUrl(blob, baseName);
+          if (!dataUrl) continue;
+
+          const norm = normalizeFilename(baseName);
+          const matchedPlayer = targetMap.get(norm) || targetMap.get(norm.replace(/\s+\./g, '.'));
+
+          if (matchedPlayer) {
+            playerPhotos[matchedPlayer.id] = dataUrl;
+            await idbSavePhoto(matchedPlayer.id, dataUrl);
+            matchedCount++;
+            allLoadedPhotos.push({ name: baseName, url: dataUrl, matched: true });
+          } else {
+            allLoadedPhotos.push({ name: baseName, url: dataUrl, matched: false });
+          }
+        } catch (err) {
+          console.error('File load error:', rawName, err);
+        }
+      }
+
+      updatePhotoStatusBanner();
+      showToast(`✅ ${matchedCount} ફોટા ઓટો-મેચ થઈને કાયમી સેવ થઈ ગયા!`);
+      renderGrid();
+      if (currentSpotlightId !== null) renderSpotlight();
+      if (currentSquadTeamId !== null) openSquadModal(currentSquadTeamId);
+    }
+
+    document.getElementById('zipInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const zip = await JSZip.loadAsync(file);
+        const entries = [];
+        zip.forEach((relativePath, zipEntry) => {
+          if (!zipEntry.dir) {
+            entries.push({
+              name: relativePath,
+              getBlob: () => zipEntry.async('blob')
+            });
+          }
+        });
+        await processUploadedFiles(entries);
+      } catch (err) {
+        console.error(err);
+        showToast('ZIP ફાઇલ વાંચવામાં ભૂલ આવી!');
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('folderInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const entries = files.map(f => ({ name: f.name, getBlob: async () => f }));
+      await processUploadedFiles(entries);
+      e.target.value = '';
+    });
+
+    document.getElementById('singlePhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || photoPickerPlayerId === null) return;
+      showToast('ફોટો અપલોડ અને સેવ થઈ રહ્યો છે...');
+      const dataUrl = await blobToOptimizedDataUrl(file, file.name);
+      if (dataUrl) {
+        playerPhotos[photoPickerPlayerId] = dataUrl;
+        await idbSavePhoto(photoPickerPlayerId, dataUrl);
+        updatePhotoStatusBanner();
+        renderPhotoPickerPreview();
+        renderGrid();
+        if (currentSpotlightId === photoPickerPlayerId) renderSpotlight();
+        if (currentSquadTeamId !== null) openSquadModal(currentSquadTeamId);
+        showToast('✅ ખેલાડીનો નવો ફોટો સેવ થઈ ગયો!');
+      } else {
+        showToast('આ ફોટો ફોર્મેટ સપોર્ટ થતું નથી.');
+      }
+      e.target.value = '';
+    });
+
+    // =========================================================================
+    // 6. 8-TEAM LIVE DASHBOARD & SQUAD MODAL
+    // =========================================================================
+    function renderTeamDashboard() {
+      const container = document.getElementById('teamDashboard');
+      container.innerHTML = TEAMS.map(t => {
+        const stats = getTeamStats(t.id);
+        const pct = state.teamBudget > 0 ? Math.min(100, Math.round((stats.spent / state.teamBudget) * 100)) : 0;
+        return `
+          <div
+            onclick="openSquadModal('${t.id}')"
+            style="background: ${t.gradient}; border-color: ${t.borderColor};"
+            class="rounded-2xl p-4 border-2 shadow-xl cursor-pointer transition transform hover:-translate-y-1 hover:shadow-2xl relative overflow-hidden group"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="font-black text-base sm:text-lg tracking-wide text-amber-300 drop-shadow">
+                ${escapeHtml(t.name)}
+              </h2>
+              <span class="text-xs text-white/90 font-bold">${escapeHtml(t.owner)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-950/60 border border-amber-400/50 text-white text-xs font-extrabold">
+                ${stats.count} ખેલાડી
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm mt-2">
+              <div class="bg-slate-950/45 rounded-xl p-2">
+                <p class="text-slate-300/90 text-[11px] font-semibold">કુલ ખર્ચ</p>
+                <p class="font-black text-white text-sm sm:text-base">₹${stats.spent.toLocaleString('en-IN')}</p>
+              </div>
+              <div class="bg-slate-950/45 rounded-xl p-2">
+                <p class="text-slate-300/90 text-[11px] font-semibold">બાકી બજેટ</p>
+                <p class="font-black ${stats.remaining < 0 ? 'text-rose-300' : 'text-amber-300'} text-sm sm:text-base">
+                  ₹${stats.remaining.toLocaleString('en-IN')}
+                </p>
+              </div>
+            </div>
+
+            <!-- Budget Usage Bar -->
+            <div class="mt-3 h-1.5 w-full bg-slate-950/60 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSquadModal(teamId) {
+      const team = getTeamById(teamId);
+      if (!team) return;
+      currentSquadTeamId = teamId;
+      const stats = getTeamStats(teamId);
+
+      const header = document.getElementById('squadModalHeader');
+      header.style.background = team.gradient;
+      document.getElementById('squadModalTitle').textContent = team.name;
+      document.getElementById('squadCount').textContent = stats.count;
+      document.getElementById('squadSpent').textContent = '₹' + stats.spent.toLocaleString('en-IN');
+      document.getElementById('squadRemaining').textContent = '₹' + stats.remaining.toLocaleString('en-IN');
+
+      const tbody = document.getElementById('squadTableBody');
+      const emptyMsg = document.getElementById('squadEmptyMsg');
+
+      if (!stats.bought.length) {
+        tbody.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+      } else {
+        emptyMsg.classList.add('hidden');
+        tbody.innerHTML = stats.bought.map((p, idx) => {
+          const photoSrc = getPlayerPhotoSrc(p);
+          const fallback = createFallbackAvatar(p.id, p.name);
+          const objPos = getPhotoObjectPosition(p);
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-400">${idx + 1} (#${String(p.id).padStart(2, '0')})</td>
+              <td class="py-2 px-3">
+                <img
+                  src="${photoSrc}"
+                  alt="${escapeHtml(p.name)}"
+                  onerror="this.onerror=null; this.src='${fallback}';"
+                  style="object-position: ${objPos};"
+                  class="w-[50px] h-[60px] rounded-lg object-cover border border-slate-600 bg-slate-950"
+                />
+              </td>
+              <td class="py-2.5 px-3 font-bold text-slate-100">${escapeHtml(p.name)}</td>
+              <td class="py-2.5 px-3 text-right font-black text-amber-400">₹${Number(p.bid).toLocaleString('en-IN')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('squadModal').classList.remove('hidden');
+    }
+
+    function closeSquadModal() {
+      document.getElementById('squadModal').classList.add('hidden');
+      currentSquadTeamId = null;
+    }
+
+    // =========================================================================
+    // 7. CLEAN A4 PRINTING (ફોટા, નામ અને રકમ સાથે)
+    // =========================================================================
+    function buildTeamPrintHtml(teamId) {
+      const team = getTeamById(teamId);
+      if (!team) return '';
+      const stats = getTeamStats(teamId);
+      const players = Array.isArray(stats.bought) ? stats.bought : [];
+
+      // દરેક પાનાં પર મર્યાદિત ખેલાડીઓ રાખવાથી લાંબી ટીમ યાદી કપાતી નથી.
+      // આગળના પાનાં પર પણ ટીમનું નામ અને કોષ્ટકનું હેડિંગ ફરી દેખાશે.
+      const PLAYERS_PER_PRINT_PAGE = 8;
+      const chunks = [];
+      if (players.length === 0) chunks.push([]);
+      else {
+        for (let i = 0; i < players.length; i += PLAYERS_PER_PRINT_PAGE) {
+          chunks.push(players.slice(i, i + PLAYERS_PER_PRINT_PAGE));
+        }
+      }
+
+      return chunks.map((pagePlayers, pageIndex) => {
+        const rowsHtml = pagePlayers.length
+          ? pagePlayers.map((p, idx) => {
+              const globalIndex = pageIndex * PLAYERS_PER_PRINT_PAGE + idx + 1;
+              const photoSrc = getPlayerPhotoSrc(p);
+              const fallback = createFallbackAvatar(p.id, p.name);
+              const objPos = getPhotoObjectPosition(p);
+              return `
+                <tr style="page-break-inside: avoid; break-inside: avoid;">
+                  <td style="padding: 6px 8px; text-align: center; font-weight: 700; border: 1px solid #94a3b8; width: 58px; color: #0f172a;">
+                    ${globalIndex}<br/><span style="font-size: 10px; color: #475569;">(#${String(p.id).padStart(2, '0')})</span>
+                  </td>
+                  <td style="padding: 4px 6px; text-align: center; border: 1px solid #94a3b8; width: 68px;">
+                    <img
+                      src="${photoSrc}"
+                      alt="${escapeHtml(p.name)}"
+                      onerror="this.onerror=null; this.src='${fallback}';"
+                      style="width: 46px; height: 52px; object-fit: cover; object-position: ${objPos}; border: 1px solid #94a3b8; display: inline-block;"
+                    />
+                  </td>
+                  <td style="padding: 6px 10px; font-weight: 700; font-size: 14px; color: #0f172a; border: 1px solid #94a3b8;">
+                    ${escapeHtml(p.name)}
+                  </td>
+                  <td style="padding: 6px 10px; text-align: right; font-weight: 800; font-size: 15px; color: #0f172a; border: 1px solid #94a3b8; width: 112px;">
+                    ₹${Number(p.bid || 0).toLocaleString('en-IN')}
+                  </td>
+                </tr>
+              `;
+            }).join('')
+          : `<tr><td colspan="4" style="padding:20px;text-align:center;border:1px solid #94a3b8;">આ ટીમે હજુ સુધી કોઈ ખેલાડી ખરીદ્યા નથી.</td></tr>`;
+
+        const isLastPage = pageIndex === chunks.length - 1;
+        return `
+          <section class="print-page" style="font-family:'Noto Sans Gujarati',sans-serif;color:#0f172a;background:#fff;page-break-after:${isLastPage ? 'auto' : 'always'};break-after:${isLastPage ? 'auto' : 'page'};">
+            <div style="text-align:center;margin-bottom:8px;">
+              <h1 style="font-size:17px;font-weight:900;margin:0;color:#0f172a;">
+                બી.આર.સી ગળતેશ્વર આયોજિત — GTPL SESSION 5 (પ્લેયર ઓકશન)
+              </h1>
+            </div>
+            <div style="background:${team.primary};color:#fff;padding:9px 14px;border:2px solid ${team.secondary};display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div style="font-size:19px;font-weight:900;">${team.name}</div>
+              <div style="font-size:12px;font-weight:700;">TEAM SQUAD LIST</div>
+            </div>
+            <div style="font-size:12px;font-weight:700;text-align:right;margin:0 0 7px 0;color:#334155;">
+              પાનું ${pageIndex + 1} / ${chunks.length} · કુલ ખેલાડી: ${stats.count}
+            </div>
+            <table style="width:100%;border-collapse:collapse;border:1.5px solid #64748b;table-layout:fixed;">
+              <thead style="display:table-header-group;">
+                <tr style="background:#e2e8f0;color:#0f172a;">
+                  <th style="padding:7px 8px;text-align:center;font-size:12px;border:1px solid #94a3b8;width:58px;">ક્રમ</th>
+                  <th style="padding:7px 6px;text-align:center;font-size:12px;border:1px solid #94a3b8;width:68px;">ફોટો</th>
+                  <th style="padding:7px 10px;text-align:left;font-size:12px;border:1px solid #94a3b8;">ખેલાડીનું નામ</th>
+                  <th style="padding:7px 10px;text-align:right;font-size:12px;border:1px solid #94a3b8;width:112px;">રકમ (₹)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              ${isLastPage ? `
+                <tfoot>
+                  <tr style="background:#f1f5f9;">
+                    <td colspan="3" style="padding:9px 10px;text-align:right;font-weight:900;font-size:14px;border:1px solid #64748b;">કુલ રકમ (${stats.count} ખેલાડી):</td>
+                    <td style="padding:9px 10px;text-align:right;font-weight:900;font-size:15px;border:1px solid #64748b;">₹${stats.spent.toLocaleString('en-IN')}</td>
+                  </tr>
+                </tfoot>` : ''}
+            </table>
+            ${isLastPage ? `
+              <div style="display:flex;gap:12px;margin-top:9px;">
+                <div style="flex:1;border:1px solid #cbd5e1;padding:7px;text-align:center;">
+                  <div style="font-size:11px;color:#475569;">કુલ ખેલાડી</div><strong>${stats.count}</strong>
+                </div>
+                <div style="flex:1;border:1px solid #cbd5e1;padding:7px;text-align:center;">
+                  <div style="font-size:11px;color:#475569;">કુલ ખર્ચ</div><strong>₹${stats.spent.toLocaleString('en-IN')}</strong>
+                </div>
+                <div style="flex:1;border:1px solid #cbd5e1;padding:7px;text-align:center;">
+                  <div style="font-size:11px;color:#475569;">બાકી બજેટ</div><strong>₹${stats.remaining.toLocaleString('en-IN')}</strong>
+                </div>
+              </div>` : ''}
+          </section>
+        `;
+      }).join('');
+    }
+
+    // Print helper: render a real, visible print document before opening
+    // the browser print dialog. This avoids blank PDFs on Android/Chrome.
+    let printCleanupTimer = null;
+
+    async function runDedicatedPrint(html) {
+      const printView = document.getElementById('dedicatedPrintView');
+      if (!printView || !html || !html.trim()) {
+        showToast('પ્રિન્ટ કરવા માટે માહિતી ઉપલબ્ધ નથી.');
+        return;
+      }
+
+      try {
+        if (printCleanupTimer) clearTimeout(printCleanupTimer);
+        printView.innerHTML = html;
+        printView.classList.remove('hidden');
+        document.body.classList.add('print-mode');
+
+        // Wait for layout, Gujarati web font and player photos to be ready.
+        if (document.fonts && document.fonts.ready) {
+          await Promise.race([
+            document.fonts.ready,
+            new Promise(resolve => setTimeout(resolve, 1800))
+          ]);
+        }
+        const images = Array.from(printView.querySelectorAll('img'));
+        await Promise.race([
+          Promise.all(images.map(img => {
+            if (img.complete) return Promise.resolve();
+            return new Promise(resolve => {
+              img.onload = resolve;
+              img.onerror = resolve;
+              setTimeout(resolve, 1800);
+            });
+          })),
+          new Promise(resolve => setTimeout(resolve, 2200))
+        ]);
+
+        await new Promise(resolve => requestAnimationFrame(() =>
+          requestAnimationFrame(resolve)
+        ));
+        window.print();
+
+        // Some Android browsers do not reliably fire afterprint.
+        printCleanupTimer = setTimeout(cleanupDedicatedPrint, 1500);
+      } catch (err) {
+        console.error('Print error:', err);
+        cleanupDedicatedPrint();
+        showToast('પ્રિન્ટ કરવામાં ભૂલ આવી!');
+      }
+    }
+
+    function cleanupDedicatedPrint() {
+      const printView = document.getElementById('dedicatedPrintView');
+      if (printView) {
+        printView.innerHTML = '';
+        printView.classList.add('hidden');
+      }
+      document.body.classList.remove('print-mode');
+    }
+
+    function printTeamSquad(teamId) {
+      if (!teamId) return;
+      try {
+        runDedicatedPrint(buildTeamPrintHtml(teamId));
+      } catch (err) {
+        console.error('Print error:', err);
+        showToast('પ્રિન્ટ કરવામાં ભૂલ આવી!');
+      }
+    }
+
+    function printAllTeams() {
+      try {
+        runDedicatedPrint(TEAMS.map(t => buildTeamPrintHtml(t.id)).join(''));
+      } catch (err) {
+        console.error('Print all error:', err);
+        showToast('પ્રિન્ટ કરવામાં ભૂલ આવી!');
+      }
+    }
+
+    window.addEventListener('afterprint', cleanupDedicatedPrint);
+
+    // =========================================================================
+    // 8. PHOTO EDITOR / PICKER MODAL (ફોટો એડિટ, અપલોડ, ફ્રેમિંગ, રિમૂવ)
+    // =========================================================================
+    function openPhotoPicker(playerId) {
+      const player = state.players.find(p => p.id === playerId);
+      if (!player) return;
+      photoPickerPlayerId = playerId;
+
+      document.getElementById('photoPickerPlayerName').textContent = `#${String(player.id).padStart(2, '0')} - ${player.name}`;
+      renderPhotoPickerPreview();
+
+      const grid = document.getElementById('extraPhotosGrid');
+      const noMsg = document.getElementById('noExtraPhotosMsg');
+      const sorted = [...allLoadedPhotos].sort((a, b) => Number(a.matched) - Number(b.matched));
+
+      if (!sorted.length) {
+        grid.innerHTML = '';
+        noMsg.classList.remove('hidden');
+      } else {
+        noMsg.classList.add('hidden');
+        grid.innerHTML = sorted.map((item, idx) => `
+          <div onclick="assignExtraPhoto(${idx})" class="bg-slate-950 border ${item.matched ? 'border-slate-700' : 'border-amber-500/80'} hover:border-emerald-400 rounded-xl overflow-hidden cursor-pointer transition">
+            <div class="aspect-square overflow-hidden bg-slate-900">
+              <img src="${item.url}" class="w-full h-full object-cover object-top" />
+            </div>
+            <div class="p-2 text-xs text-slate-300 truncate font-medium">
+              ${item.matched ? '' : '⭐ '} ${escapeHtml(item.name)}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('photoPickerModal').classList.remove('hidden');
+    }
+
+    function renderPhotoPickerPreview() {
+      const player = state.players.find(p => p.id === photoPickerPlayerId);
+      if (!player) return;
+      const preview = document.getElementById('photoPickerPreview');
+      const fallback = createFallbackAvatar(player.id, player.name);
+      preview.onerror = () => { preview.onerror = null; preview.src = fallback; };
+      preview.src = getPlayerPhotoSrc(player);
+      preview.style.objectPosition = getPhotoObjectPosition(player);
+
+      const pos = player.photoPos || 'top';
+      const activeCls = 'py-2 px-2 rounded-xl text-xs sm:text-sm font-black border bg-amber-500 text-slate-950 border-amber-400 transition cursor-pointer';
+      const inactiveCls = 'py-2 px-2 rounded-xl text-xs sm:text-sm font-bold border bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700 transition cursor-pointer';
+
+      document.getElementById('posBtnTop').className = pos === 'top' ? activeCls : inactiveCls;
+      document.getElementById('posBtnCenter').className = pos === 'center' ? activeCls : inactiveCls;
+      document.getElementById('posBtnBottom').className = pos === 'bottom' ? activeCls : inactiveCls;
+    }
+
+    function setPhotoPosition(pos) {
+      const player = state.players.find(p => p.id === photoPickerPlayerId);
+      if (!player) return;
+      player.photoPos = pos;
+      saveState();
+      renderPhotoPickerPreview();
+      renderGrid();
+      if (currentSpotlightId === player.id) renderSpotlight();
+      if (currentSquadTeamId !== null) openSquadModal(currentSquadTeamId);
+    }
+
+    async function assignExtraPhoto(sortedIdx) {
+      const sorted = [...allLoadedPhotos].sort((a, b) => Number(a.matched) - Number(b.matched));
+      const item = sorted[sortedIdx];
+      if (!item || photoPickerPlayerId === null) return;
+      playerPhotos[photoPickerPlayerId] = item.url;
+      item.matched = true;
+      await idbSavePhoto(photoPickerPlayerId, item.url);
+      updatePhotoStatusBanner();
+      renderPhotoPickerPreview();
+      renderGrid();
+      if (currentSpotlightId === photoPickerPlayerId) renderSpotlight();
+      if (currentSquadTeamId !== null) openSquadModal(currentSquadTeamId);
+      showToast('✅ ફોટો સેટ થઈને સેવ થઈ ગયો!');
+    }
+
+    async function removeCurrentPlayerPhoto() {
+      if (photoPickerPlayerId === null) return;
+      delete playerPhotos[photoPickerPlayerId];
+      await idbDeletePhoto(photoPickerPlayerId);
+      updatePhotoStatusBanner();
+      renderPhotoPickerPreview();
+      renderGrid();
+      if (currentSpotlightId === photoPickerPlayerId) renderSpotlight();
+      if (currentSquadTeamId !== null) openSquadModal(currentSquadTeamId);
+      showToast('ફોટો દૂર કરવામાં આવ્યો.');
+    }
+
+    function closePhotoPicker() {
+      document.getElementById('photoPickerModal').classList.add('hidden');
+      photoPickerPlayerId = null;
+    }
+
+    // =========================================================================
+    // 9. EDIT PLAYER NAME MODAL
+    // =========================================================================
+    function openEditNameModal(playerId) {
+      const player = state.players.find(p => p.id === playerId);
+      if (!player) return;
+      editingPlayerId = playerId;
+      document.getElementById('editNamePlayerNum').textContent = `ખેલાડી ક્રમ #${String(player.id).padStart(2, '0')}`;
+      const input = document.getElementById('editNameInput');
+      input.value = player.name;
+      document.getElementById('editNameModal').classList.remove('hidden');
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 50);
+    }
+
+    function closeEditNameModal() {
+      document.getElementById('editNameModal').classList.add('hidden');
+      editingPlayerId = null;
+    }
+
+    function saveEditedPlayerName() {
+      if (editingPlayerId === null) return;
+      const input = document.getElementById('editNameInput');
+      const newName = (input.value || '').trim();
+      if (!newName) {
+        showToast('કૃપા કરીને ખેલાડીનું નામ લખો!');
+        input.focus();
+        return;
+      }
+      const player = state.players.find(p => p.id === editingPlayerId);
+      if (!player) return;
+      player.name = newName;
+      saveState();
+      closeEditNameModal();
+      renderGrid();
+      if (currentSpotlightId !== null) renderSpotlight();
+      if (currentSquadTeamId !== null) openSquadModal(currentSquadTeamId);
+      showToast(`✅ ખેલાડીનું નામ "${newName}" સેવ થઈ ગયું!`);
+    }
+
+    document.getElementById('editNameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveEditedPlayerName();
+      }
+    });
+
+    // =========================================================================
+    // 10. PLAYER GRID & FILTERS
+    // =========================================================================
+    function updateCounts() {
+      const total = state.players.length;
+      const sold = state.players.filter(p => p.status === 'sold').length;
+      const unsold = state.players.filter(p => p.status === 'unsold').length;
+      const available = total - sold - unsold;
+
+      document.getElementById('countAll').textContent = total;
+      document.getElementById('countAvailable').textContent = available;
+      document.getElementById('countSold').textContent = sold;
+      document.getElementById('countUnsold').textContent = unsold;
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl font-extrabold text-sm transition cursor-pointer bg-amber-500 text-slate-950 shadow';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-800 text-slate-300 hover:bg-slate-700';
+        }
+      });
+      renderGrid();
+    }
+
+    function renderGrid() {
+      renderTeamDashboard();
+      updateCounts();
+
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const grid = document.getElementById('playersGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = state.players.filter(p => {
+        if (currentFilter !== 'all' && p.status !== currentFilter) return false;
+        if (query) {
+          const matchName = p.name.toLowerCase().includes(query);
+          const matchId = String(p.id).includes(query);
+          if (!matchName && !matchId) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const photoSrc = getPlayerPhotoSrc(p);
+        const fallback = createFallbackAvatar(p.id, p.name);
+        const objPos = getPhotoObjectPosition(p);
+        const numStr = String(p.id).padStart(2, '0');
+        const team = p.teamId ? getTeamById(p.teamId) : null;
+
+        let badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">બાકી</span>`;
+        let borderStyle = '';
+        let soldFooter = '';
+
+        if (p.status === 'sold' && team) {
+          badgeHtml = `<span style="background:${team.primary}; border-color:${team.secondary};" class="px-2.5 py-0.5 rounded-full text-[11px] font-black text-white border">SOLD</span>`;
+          borderStyle = `border-color: ${team.borderColor};`;
+          soldFooter = `
+            <div style="background:${team.badgeBg}; border-color:${team.borderColor};" class="mt-2 px-2 py-1.5 rounded-lg border flex items-center justify-between gap-1 text-[11px] font-extrabold">
+              <span class="text-white truncate">${team.name}</span>
+              <span class="text-amber-300 shrink-0">₹${Number(p.bid).toLocaleString('en-IN')}</span>
+            </div>
+          `;
+        } else if (p.status === 'unsold') {
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-600/30 text-rose-300 border border-rose-500/60">UNSOLD</span>`;
+          borderStyle = 'border-color: rgba(244, 63, 94, 0.55);';
+        }
+
+        return `
+          <div
+            id="player-card-${p.id}"
+            onclick="openSpotlight(${p.id})"
+            style="${borderStyle}"
+            class="group bg-stadium-900/95 rounded-2xl overflow-hidden border border-slate-700/80 hover:border-amber-400 shadow-lg hover:shadow-amber-500/20 transition-all duration-200 cursor-pointer flex flex-col transform hover:-translate-y-1"
+          >
+            <div class="relative aspect-[3/4] bg-slate-950 overflow-hidden">
+              <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-lg bg-slate-950/90 border border-amber-400/70 text-amber-300 font-black text-xs sm:text-sm shadow">
+                #${numStr}
+              </span>
+              <div class="absolute top-2.5 right-2.5 z-10">
+                ${badgeHtml}
+              </div>
+              <img
+                src="${photoSrc}"
+                alt="${escapeHtml(p.name)}"
+                onerror="this.onerror=null; this.src='${fallback}';"
+                style="object-position: ${objPos};"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-3 flex-1 flex flex-col justify-between bg-gradient-to-b from-stadium-900 to-slate-950">
+              <div class="flex items-start justify-between gap-1.5">
+                <h3 class="font-extrabold text-sm text-slate-100 leading-snug line-clamp-2 flex-1">
+                  ${escapeHtml(p.name)}
+                </h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    onclick="event.stopPropagation(); openPhotoPicker(${p.id});"
+                    title="ફોટો બદલો / એડિટ"
+                    class="w-7 h-7 rounded-lg bg-slate-800/90 hover:bg-sky-500 hover:text-slate-950 border border-slate-600 text-sky-300 text-xs flex items-center justify-center transition cursor-pointer"
+                  >
+                    📷
+                  </button>
+                  <button
+                    onclick="event.stopPropagation(); openEditNameModal(${p.id});"
+                    title="નામ સુધારો"
+                    class="w-7 h-7 rounded-lg bg-slate-800/90 hover:bg-amber-500 hover:text-slate-950 border border-slate-600 text-amber-300 text-xs flex items-center justify-center transition cursor-pointer"
+                  >
+                    ✏️
+                  </button>
+                </div>
+              </div>
+              ${soldFooter}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. RANDOM PLAYER WITH SUSPENSE HIGHLIGHT
+    // =========================================================================
+    function startRandomSelection(instantFromSpotlight = false) {
+      if (isRandomizing) return;
+
+      let pool = state.players.filter(p => p.status === 'available');
+      if (!pool.length) {
+        pool = state.players;
+        showToast('બધા ખેલાડીઓની હરાજી થઈ ગઈ છે, કુલ યાદીમાંથી રેન્ડમ પસંદગી!');
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      if (instantFromSpotlight) {
+        openSpotlight(chosen.id);
+        return;
+      }
+
+      const visibleCards = pool
+        .map(p => document.getElementById(`player-card-${p.id}`))
+        .filter(Boolean);
+
+      if (!visibleCards.length) {
+        openSpotlight(chosen.id);
+        return;
+      }
+
+      isRandomizing = true;
+      let steps = 12;
+      let lastEl = null;
+
+      const interval = setInterval(() => {
+        if (lastEl) lastEl.classList.remove('random-highlight');
+        const pickEl = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+        pickEl.classList.add('random-highlight');
+        pickEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        lastEl = pickEl;
+        steps--;
+
+        if (steps <= 0) {
+          clearInterval(interval);
+          if (lastEl) lastEl.classList.remove('random-highlight');
+          const finalCard = document.getElementById(`player-card-${chosen.id}`);
+          if (finalCard) {
+            finalCard.classList.add('random-highlight');
+            finalCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          setTimeout(() => {
+            if (finalCard) finalCard.classList.remove('random-highlight');
+            isRandomizing = false;
+            openSpotlight(chosen.id);
+          }, 420);
+        }
+      }, 95);
+    }
+
+    // =========================================================================
+    // 12. BIG SCREEN SPOTLIGHT MODAL
+    // =========================================================================
+    function openSpotlight(playerId) {
+      currentSpotlightId = playerId;
+      const player = state.players.find(p => p.id === playerId);
+      if (!player) return;
+
+      currentBidDraft = player.bid > 0 ? player.bid : state.basePrice;
+      selectedTeamId = player.teamId || TEAMS[0].id;
+
+      document.getElementById('spotlightModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderSpotlight();
+    }
+
+    function closeSpotlight() {
+      document.getElementById('spotlightModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      currentSpotlightId = null;
+    }
+
+    function renderSpotlight() {
+      const player = state.players.find(p => p.id === currentSpotlightId);
+      if (!player) return;
+
+      const idx = state.players.findIndex(p => p.id === currentSpotlightId);
+      document.getElementById('spotCounterText').textContent = `ખેલાડી ${idx + 1} / ${state.players.length}`;
+      document.getElementById('spotNumberBadge').textContent = `#${String(player.id).padStart(2, '0')}`;
+      document.getElementById('spotName').textContent = player.name;
+      document.getElementById('spotBasePriceHint').textContent = state.basePrice.toLocaleString('en-IN');
+      document.getElementById('spotBidAmount').textContent = currentBidDraft.toLocaleString('en-IN');
+
+      const img = document.getElementById('spotPhoto');
+      const fallback = createFallbackAvatar(player.id, player.name);
+      img.onerror = () => { img.onerror = null; img.src = fallback; };
+      img.src = getPlayerPhotoSrc(player);
+      img.style.objectPosition = getPhotoObjectPosition(player);
+
+      const statusBadge = document.getElementById('spotStatusBadge');
+      const soldBanner = document.getElementById('spotSoldBanner');
+      const stampOverlay = document.getElementById('spotStampOverlay');
+      const stampBadge = document.getElementById('spotStampBadge');
+      const stampTitle = document.getElementById('spotStampTitle');
+      const stampSub = document.getElementById('spotStampSub');
+
+      if (player.status === 'sold') {
+        const team = getTeamById(player.teamId);
+        statusBadge.textContent = 'વેચાયો (SOLD)';
+        statusBadge.className = 'px-4 py-1 rounded-full text-sm sm:text-base font-extrabold border bg-emerald-500/20 border-emerald-400 text-emerald-300';
+
+        soldBanner.textContent = `${team ? team.name : '-'} • ₹${Number(player.bid).toLocaleString('en-IN')}`;
+        soldBanner.style.background = team ? team.primary : '#059669';
+        soldBanner.style.borderColor = '#fbbf24';
+        soldBanner.className = 'px-4 py-1 rounded-full text-sm sm:text-base font-black text-white border shadow';
+        soldBanner.classList.remove('hidden');
+
+        stampOverlay.classList.remove('hidden');
+        stampTitle.textContent = 'SOLD!';
+        stampSub.textContent = team ? `${team.name} • ₹${Number(player.bid).toLocaleString('en-IN')}` : '';
+        stampBadge.style.background = team ? team.gradient : '#065f46';
+        stampBadge.style.borderColor = '#fbbf24';
+        stampBadge.style.color = '#ffffff';
+      } else if (player.status === 'unsold') {
+        statusBadge.textContent = 'અનસોલ્ડ (UNSOLD)';
+        statusBadge.className = 'px-4 py-1 rounded-full text-sm sm:text-base font-extrabold border bg-rose-500/20 border-rose-400 text-rose-300';
+        soldBanner.classList.add('hidden');
+
+        stampOverlay.classList.remove('hidden');
+        stampTitle.textContent = 'UNSOLD';
+        stampSub.textContent = '';
+        stampBadge.style.background = 'rgba(136, 19, 55, 0.92)';
+        stampBadge.style.borderColor = '#fb7185';
+        stampBadge.style.color = '#fecdd3';
+      } else {
+        statusBadge.textContent = 'બાકી (AVAILABLE)';
+        statusBadge.className = 'px-4 py-1 rounded-full text-sm sm:text-base font-extrabold border bg-sky-500/20 border-sky-400 text-sky-300';
+        soldBanner.classList.add('hidden');
+        stampOverlay.classList.add('hidden');
+      }
+
+      const teamBtns = document.getElementById('spotTeamButtons');
+      teamBtns.innerHTML = TEAMS.map(t => {
+        const isSelected = t.id === selectedTeamId;
+        const stats = getTeamStats(t.id);
+        return `
+          <button
+            onclick="selectSpotlightTeam('${t.id}')"
+            style="background: ${isSelected ? t.gradient : 'rgba(15, 23, 42, 0.85)'}; border-color: ${isSelected ? '#fbbf24' : t.borderColor};"
+            class="py-3 px-4 rounded-2xl border-2 text-left transition cursor-pointer flex items-center justify-between gap-2 ${isSelected ? 'ring-2 ring-amber-400/70 shadow-xl scale-[1.01]' : 'opacity-80 hover:opacity-100'}"
+          >
+            <div>
+              <div class="font-black text-sm sm:text-base text-white tracking-wide">${escapeHtml(t.name)}</div>
+              <div class="text-xs font-bold ${isSelected ? 'text-amber-200' : 'text-slate-400'}">
+                બાકી: ₹${stats.remaining.toLocaleString('en-IN')}
+              </div>
+            </div>
+            ${isSelected ? '<span class="text-amber-300 text-xl font-black">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addBid(delta) {
+      currentBidDraft = Math.max(0, currentBidDraft + delta);
+      document.getElementById('spotBidAmount').textContent = currentBidDraft.toLocaleString('en-IN');
+    }
+
+    function resetBidToBase() {
+      currentBidDraft = state.basePrice;
+      document.getElementById('spotBidAmount').textContent = currentBidDraft.toLocaleString('en-IN');
+    }
+
+    function selectSpotlightTeam(teamId) {
+      selectedTeamId = teamId;
+      renderSpotlight();
+    }
+
+    function markPlayerSold() {
+      const player = state.players.find(p => p.id === currentSpotlightId);
+      if (!player) return;
+      const team = getTeamById(selectedTeamId) || TEAMS[0];
+
+      player.status = 'sold';
+      player.teamId = team.id;
+      player.bid = currentBidDraft;
+      saveState();
+      renderSpotlight();
+      renderGrid();
+      playSoldFanfare();
+      launchConfetti(team.primary, team.secondary);
+      showToast(`🎉 ${player.name} — ${team.name} ને ₹${currentBidDraft.toLocaleString('en-IN')} માં વેચાયા!`);
+    }
+
+    function markPlayerUnsold() {
+      const player = state.players.find(p => p.id === currentSpotlightId);
+      if (!player) return;
+      player.status = 'unsold';
+      player.teamId = null;
+      player.bid = 0;
+      currentBidDraft = state.basePrice;
+      saveState();
+      renderSpotlight();
+      renderGrid();
+      showToast(`${player.name} અનસોલ્ડ તરીકે નોંધાયા.`);
+    }
+
+    function resetPlayerStatus() {
+      const player = state.players.find(p => p.id === currentSpotlightId);
+      if (!player) return;
+      player.status = 'available';
+      player.teamId = null;
+      player.bid = 0;
+      currentBidDraft = state.basePrice;
+      saveState();
+      renderSpotlight();
+      renderGrid();
+      showToast(`${player.name} નું સ્ટેટસ રિસેટ થયું.`);
+    }
+
+    function navigateSpotlight(delta) {
+      if (currentSpotlightId === null) return;
+      const idx = state.players.findIndex(p => p.id === currentSpotlightId);
+      const nextIdx = (idx + delta + state.players.length) % state.players.length;
+      openSpotlight(state.players[nextIdx].id);
+    }
+
+    // =========================================================================
+    // 13. SETTINGS, BACKUP EXPORT/IMPORT (JSON), CSV & RESET
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById('settingBasePrice').value = state.basePrice;
+      document.getElementById('settingTeamBudget').value = state.teamBudget;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      const bp = Math.max(0, Number(document.getElementById('settingBasePrice').value) || 0);
+      const tb = Math.max(0, Number(document.getElementById('settingTeamBudget').value) || 0);
+      state.basePrice = bp;
+      state.teamBudget = tb;
+      saveState();
+      renderGrid();
+      if (currentSpotlightId !== null) renderSpotlight();
+      closeSettingsModal();
+      showToast('સેટિંગ્સ સેવ થઈ ગયા!');
+    }
+
+    function exportBackupJSON() {
+      try {
+        const backupObj = {
+          app: 'GTPL_SESSION_5_AUCTION',
+          exportedAt: new Date().toISOString(),
+          state: state,
+          photos: playerPhotos
+        };
+        const blob = new Blob([JSON.stringify(backupObj)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `GTPL_Session5_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('💾 સંપૂર્ણ બેકઅપ ફાઇલ (.json) ડાઉનલોડ થઈ ગઈ!');
+      } catch (err) {
+        console.error('Backup export error:', err);
+        showToast('બેકઅપ સેવ કરવામાં ભૂલ આવી!');
+      }
+    }
+
+    document.getElementById('backupImportInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || !parsed.state || !Array.isArray(parsed.state.players)) {
+          showToast('અમાન્ય બેકઅપ ફાઇલ!');
+          e.target.value = '';
+          return;
+        }
+        state = {
+          basePrice: Number(parsed.state.basePrice) || 500,
+          teamBudget: Number(parsed.state.teamBudget) || 25000,
+          players: parsed.state.players.map(p => ({ ...p, photoPos: p.photoPos || 'top' }))
+        };
+        saveState();
+        if (Array.isArray(parsed.teams)) {
+          parsed.teams.forEach(item => {
+            const team = TEAMS.find(t => t.id === item.id);
+            if (team) {
+              if (item.name) team.name = String(item.name);
+              if (item.owner) team.owner = String(item.owner);
+            }
+          });
+          localStorage.setItem('GTPL_SESSION5_TEAM_NAMES', JSON.stringify(TEAMS.map(t => ({id:t.id,name:t.name,owner:t.owner}))));
+        }
+
+        if (parsed.photos && typeof parsed.photos === 'object') {
+          await idbClearAllPhotos();
+          playerPhotos = {};
+          for (const [pid, dataUrl] of Object.entries(parsed.photos)) {
+            if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+              playerPhotos[pid] = dataUrl;
+              await idbSavePhoto(pid, dataUrl);
+            }
+          }
+        }
+
+        updatePhotoStatusBanner();
+        renderGrid();
+        if (currentSpotlightId !== null) renderSpotlight();
+        closeSettingsModal();
+        showToast('✅ બેકઅપ સફળતાપૂર્વક લોડ થઈ ગયું!');
+      } catch (err) {
+        console.error('Backup import error:', err);
+        showToast('બેકઅપ ફાઇલ વાંચવામાં ભૂલ આવી!');
+      }
+      e.target.value = '';
+    });
+
+    function exportCSV() {
+      try {
+        const headers = ['ક્રમ', 'ખેલાડીનું નામ', 'સ્ટેટસ', 'ટીમ', 'બોલી (₹)'];
+        const rows = state.players.map(p => {
+          const statusGu = p.status === 'sold' ? 'વેચાયેલા' : (p.status === 'unsold' ? 'અનસોલ્ડ' : 'બાકી');
+          const team = p.teamId ? getTeamById(p.teamId) : null;
+          const teamName = team ? team.name : '-';
+          return [p.id, `"${p.name.replace(/"/g, '""')}"`, statusGu, `"${teamName}"`, p.bid || 0].join(',');
+        });
+        const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'GTPL_Session5_Auction_Results.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('CSV ફાઇલ ડાઉનલોડ થઈ ગઈ!');
+      } catch (err) {
+        console.error('CSV export error:', err);
+        showToast('CSV ડાઉનલોડ કરવામાં ભૂલ આવી!');
+      }
+    }
+
+    function confirmResetAuctionOnly() {
+      document.getElementById('confirmTitle').textContent = 'ફક્ત ઓક્શન (બોલી/ટીમ) રિસેટ કરવું છે?';
+      document.getElementById('confirmMessage').textContent = 'આનાથી બધા ખેલાડીઓનું વેચાયેલા/અનસોલ્ડ સ્ટેટસ અને બોલી રિસેટ થઈ જશે, પરંતુ તમારા સેવ કરેલા ફોટા અને સુધારેલા નામ સુરક્ષિત રહેશે.';
+      document.getElementById('confirmOkBtn').onclick = () => {
+        state.players.forEach(p => {
+          p.status = 'available';
+          p.teamId = null;
+          p.bid = 0;
+        });
+        saveState();
+        closeConfirmModal();
+        closeSettingsModal();
+        renderGrid();
+        if (currentSpotlightId !== null) renderSpotlight();
+        showToast('✅ ઓક્શન રિસેટ થયું (ફોટા અને નામ સેવ છે)!');
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function confirmFullFactoryReset() {
+      document.getElementById('confirmTitle').textContent = 'બધો ડેટા અને ફોટા રિસેટ કરવા છે?';
+      document.getElementById('confirmMessage').textContent = 'ચેતવણી: આનાથી તમામ સેવ કરેલા ફોટા, સુધારેલા નામ, બોલી અને સેટિંગ્સ કાયમી દૂર થઈ જશે. શું તમે આગળ વધવા માંગો છો?';
+      document.getElementById('confirmOkBtn').onclick = async () => {
+        localStorage.removeItem(STORAGE_KEY);
+        await idbClearAllPhotos();
+        playerPhotos = {};
+        allLoadedPhotos = [];
+        state = {
+          basePrice: 500,
+          teamBudget: 25000,
+          players: buildDefaultPlayers()
+        };
+        saveState();
+        updatePhotoStatusBanner();
+        closeConfirmModal();
+        closeSettingsModal();
+        renderGrid();
+        if (currentSpotlightId !== null) renderSpotlight();
+        showToast('🗑️ બધો ડેટા અને ફોટા સંપૂર્ણ રિસેટ થઈ ગયા.');
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 14. FULLSCREEN, KEYBOARD SHORTCUTS, SOUND & CONFETTI
+    // =========================================================================
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+        if (e.key === 'Escape' && !document.getElementById('editNameModal').classList.contains('hidden')) {
+          closeEditNameModal();
+        }
+        return;
+      }
+
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        if (!document.getElementById('confirmModal').classList.contains('hidden')) {
+          closeConfirmModal();
+        } else if (!document.getElementById('editNameModal').classList.contains('hidden')) {
+          closeEditNameModal();
+        } else if (!document.getElementById('photoPickerModal').classList.contains('hidden')) {
+          closePhotoPicker();
+        } else if (!document.getElementById('squadModal').classList.contains('hidden')) {
+          closeSquadModal();
+        } else if (!document.getElementById('settingsModal').classList.contains('hidden')) {
+          closeSettingsModal();
+        } else if (currentSpotlightId !== null) {
+          closeSpotlight();
+        }
+      } else if (currentSpotlightId !== null) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          navigateSpotlight(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          navigateSpotlight(-1);
+        }
+      }
+    });
+
+    function playSoldFanfare() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.09);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.09);
+          osc.stop(ctx.currentTime + i * 0.09 + 0.36);
+        });
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function launchConfetti(teamPrimary, teamSecondary) {
+      try {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = [teamPrimary || '#fbbf24', teamSecondary || '#f59e0b', '#fbbf24', '#ffffff', '#10b981'];
+        const particles = Array.from({ length: 140 }, () => ({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 19,
+          vy: (Math.random() - 0.85) * 19,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        }));
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.42;
+            p.rot += p.vRot;
+            p.life -= 0.012;
+            if (p.life > 0) {
+              alive = true;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+              ctx.restore();
+            }
+          }
+          if (alive) requestAnimationFrame(animate);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(animate);
+      } catch (e) {
+        // Ignore canvas errors
+      }
+    }
+
+
+    const DEFAULT_PAGE_TEXTS = {
+      title: 'બી.આર.સી ગળતેશ્વર આયોજિત — GTPL SESSION 5 — પ્લેયર ઓકશન',
+      autosave: '✅ ડેટા અને ફોટા ઓટો-સેવ થાય છે',
+      photoStatus: 'ફોટા લોડ કરવા માટે "ZIP ફાઇલ લોડ કરો" અથવા "ફોલ્ડર પસંદ કરો" પર ક્લિક કરો',
+      zip: 'ZIP ફાઇલ લોડ કરો',
+      folder: 'ફોલ્ડર પસંદ કરો'
+    };
+    function applyPageTexts(data) {
+      const d = Object.assign({}, DEFAULT_PAGE_TEXTS, data || {});
+      const title = document.getElementById('pageMainTitle');
+      const autosave = document.getElementById('autoSaveBadge');
+      const photoStatus = document.getElementById('photoLoadStatus');
+      if (title) title.textContent = d.title;
+      if (autosave) autosave.textContent = d.autosave;
+      if (photoStatus) photoStatus.textContent = d.photoStatus;
+      const zipBtn = document.querySelector('button[onclick*="zipInput"]');
+      const folderBtn = document.querySelector('button[onclick*="folderInput"]');
+      if (zipBtn) zipBtn.innerHTML = '<span>📦</span> ' + escapeHtml(d.zip);
+      if (folderBtn) folderBtn.innerHTML = '<span>📁</span> ' + escapeHtml(d.folder);
+    }
+    function getPageTexts() {
+      try { return Object.assign({}, DEFAULT_PAGE_TEXTS, JSON.parse(localStorage.getItem('GTPL_SESSION5_PAGE_TEXTS') || '{}')); }
+      catch(e) { return Object.assign({}, DEFAULT_PAGE_TEXTS); }
+    }
+    function openPageTextModal() {
+      const d = getPageTexts();
+      document.getElementById('pageText_title').value = d.title;
+      document.getElementById('pageText_autosave').value = d.autosave;
+      document.getElementById('pageText_photoStatus').value = d.photoStatus;
+      document.getElementById('pageText_zip').value = d.zip;
+      document.getElementById('pageText_folder').value = d.folder;
+      const modal = document.getElementById('pageTextModal');
+      modal.style.display = 'block';
+      setTimeout(() => document.getElementById('pageText_title').focus(), 50);
+    }
+    function closePageTextModal() {
+      document.getElementById('pageTextModal').style.display = 'none';
+    }
+    function savePageTexts() {
+      const d = {
+        title: document.getElementById('pageText_title').value.trim() || DEFAULT_PAGE_TEXTS.title,
+        autosave: document.getElementById('pageText_autosave').value.trim() || DEFAULT_PAGE_TEXTS.autosave,
+        photoStatus: document.getElementById('pageText_photoStatus').value.trim() || DEFAULT_PAGE_TEXTS.photoStatus,
+        zip: document.getElementById('pageText_zip').value.trim() || DEFAULT_PAGE_TEXTS.zip,
+        folder: document.getElementById('pageText_folder').value.trim() || DEFAULT_PAGE_TEXTS.folder
+      };
+      localStorage.setItem('GTPL_SESSION5_PAGE_TEXTS', JSON.stringify(d));
+      applyPageTexts(d);
+      closePageTextModal();
+      showToast('✅ હેડિંગ અને લખાણ સેવ થઈ ગયાં!');
+    }
+    function resetPageTexts() {
+      localStorage.removeItem('GTPL_SESSION5_PAGE_TEXTS');
+      applyPageTexts(DEFAULT_PAGE_TEXTS);
+      openPageTextModal();
+      showToast('મૂળ લખાણ પાછું મૂક્યું.');
+    }
+    window.addEventListener('DOMContentLoaded', () => applyPageTexts(getPageTexts()));
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 15. BOOT APPLICATION (LOAD LOCALSTORAGE + INDEXEDDB PHOTOS)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadState();
+      const savedPhotos = await idbLoadAllPhotos();
+      playerPhotos = savedPhotos || {};
+      updatePhotoStatusBanner();
+      renderGrid();
+    });
+  </script>
+</body>
+</html>
